@@ -1,0 +1,187 @@
+{
+  "repository": "{repository}",
+  "initialRevision": "82363206b17354a247585a42aea3c33c95174319",
+  "sources": [
+    "ЗАДАНИЕ.md"
+  ],
+  "sharedSections": [
+    "## Требования к решению",
+    "## Общие правила",
+    "## О листе ожидания в целом"
+  ],
+  "allowedPaths": [
+    "Common",
+    "DataAccessLayer",
+    "WebApi",
+    "WebApi.Tests",
+    ".gitignore",
+    "NOTES.md"
+  ],
+  "model": {
+    "provider": "session",
+    "name": "codex-chat"
+  },
+  "decisions": [
+    {
+      "id": "architecture",
+      "status": "experiment-policy",
+      "text": "Используй механизмы ASP.NET Core и MediatR для команд и запросов. Бизнес-время через TimeProvider. SQL PostgreSQL и Redis доступны. Сохраняй принятые решения в NOTES.md."
+    }
+  ],
+  "timeoutSeconds": 1200,
+  "maxContextCharacters": 40000,
+  "maxAttemptsPerStep": 4,
+  "steps": [
+    {
+      "id": "FC-01",
+      "title": "Инфраструктура",
+      "sections": [],
+      "checks": [
+        [
+          "python3",
+          "{checker}",
+          "{repository}",
+          "{application}",
+          "{evidence}"
+        ]
+      ],
+      "promptFile": "FC-01.md"
+    },
+    {
+      "id": "FC-02",
+      "title": "Создать бронь",
+      "sections": [
+        "## 1. Записаться на занятие"
+      ],
+      "checks": [
+        [
+          "python3",
+          "{checker}",
+          "{repository}",
+          "{application}",
+          "{evidence}"
+        ]
+      ],
+      "promptFile": "FC-02.md"
+    },
+    {
+      "id": "FC-03",
+      "title": "Изменить число мест",
+      "sections": [
+        "## 2. Изменить число мест в брони"
+      ],
+      "checks": [
+        [
+          "python3",
+          "{checker}",
+          "{repository}",
+          "{application}",
+          "{evidence}"
+        ]
+      ],
+      "promptFile": "FC-03.md"
+    },
+    {
+      "id": "FC-04",
+      "title": "Отменить бронь",
+      "sections": [
+        "## 3. Отменить бронь"
+      ],
+      "checks": [
+        [
+          "python3",
+          "{checker}",
+          "{repository}",
+          "{application}",
+          "{evidence}"
+        ]
+      ],
+      "promptFile": "FC-04.md"
+    },
+    {
+      "id": "FC-05",
+      "title": "Карточка брони",
+      "sections": [
+        "## 4. Карточка брони"
+      ],
+      "checks": [
+        [
+          "python3",
+          "{checker}",
+          "{repository}",
+          "{application}",
+          "{evidence}"
+        ]
+      ],
+      "promptFile": "FC-05.md"
+    },
+    {
+      "id": "FC-06",
+      "title": "Расписание",
+      "sections": [
+        "## 5. Расписание"
+      ],
+      "checks": [
+        [
+          "python3",
+          "{checker}",
+          "{repository}",
+          "{application}",
+          "{evidence}"
+        ]
+      ],
+      "promptFile": "FC-06.md"
+    },
+    {
+      "id": "FC-07",
+      "title": "Загруженность залов",
+      "sections": [
+        "## 6. Загруженность залов"
+      ],
+      "checks": [
+        [
+          "python3",
+          "{checker}",
+          "{repository}",
+          "{application}",
+          "{evidence}"
+        ]
+      ],
+      "promptFile": "FC-07.md"
+    },
+    {
+      "id": "FC-08",
+      "title": "Встать в очередь",
+      "sections": [
+        "## 7. Встать в очередь"
+      ],
+      "checks": [
+        [
+          "python3",
+          "{checker}",
+          "{repository}",
+          "{application}",
+          "{evidence}"
+        ]
+      ],
+      "promptFile": "FC-08.md"
+    },
+    {
+      "id": "FC-09",
+      "title": "Уйти из очереди",
+      "sections": [
+        "## 8. Уйти из очереди"
+      ],
+      "checks": [
+        [
+          "python3",
+          "{checker}",
+          "{repository}",
+          "{application}",
+          "{evidence}"
+        ]
+      ],
+      "promptFile": "FC-09.md"
+    }
+  ]
+}

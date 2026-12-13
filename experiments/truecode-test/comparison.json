@@ -1,0 +1,184 @@
+{
+  "initial": "82363206b17354a247585a42aea3c33c95174319",
+  "steps": [
+    {
+      "step": "FC-01",
+      "candidate": {
+        "sha": "6130f8c443e0121d034dc49c999149032f5a516e",
+        "files": 20,
+        "added": 693,
+        "removed": 8,
+        "code": true,
+        "tests": true
+      },
+      "reference": {
+        "sha": "3c67b91e6844e26f253e563317eaae9e05c556f6",
+        "files": 9,
+        "added": 225,
+        "removed": 0,
+        "code": true,
+        "tests": true
+      }
+    },
+    {
+      "step": "FC-02",
+      "candidate": {
+        "sha": "0403c27c52ed8a4d433463b7d3ae3d9878c50b59",
+        "files": 4,
+        "added": 161,
+        "removed": 1,
+        "code": true,
+        "tests": true
+      },
+      "reference": {
+        "sha": "a663a7750877bb00601525b7a74d1df78c081122",
+        "files": 18,
+        "added": 754,
+        "removed": 6,
+        "code": true,
+        "tests": true
+      }
+    },
+    {
+      "step": "FC-03",
+      "candidate": {
+        "sha": "7d7e42ef443fbf3472bfcf32fa7bb269d669d7d8",
+        "files": 4,
+        "added": 95,
+        "removed": 1,
+        "code": true,
+        "tests": true
+      },
+      "reference": {
+        "sha": "b445db6c3fe730e1f00bfbf715c7d881191780d4",
+        "files": 6,
+        "added": 167,
+        "removed": 0,
+        "code": true,
+        "tests": true
+      }
+    },
+    {
+      "step": "FC-04",
+      "candidate": {
+        "sha": "bba2890f4b928b8cc61cef59f16c2770c57b632a",
+        "files": 11,
+        "added": 147,
+        "removed": 9,
+        "code": true,
+        "tests": true
+      },
+      "reference": {
+        "sha": "b946c353e7c7ef9278aa5a509b9cb64ade5c7c54",
+        "files": 6,
+        "added": 166,
+        "removed": 5,
+        "code": true,
+        "tests": true
+      }
+    },
+    {
+      "step": "FC-05",
+      "candidate": {
+        "sha": "d7553bfcb2ef982de96a34a559968cc6bfe25efa",
+        "files": 3,
+        "added": 44,
+        "removed": 1,
+        "code": true,
+        "tests": true
+      },
+      "reference": {
+        "sha": "d87113605f0f238dcb09a39668b7731efaaacd0c",
+        "files": 4,
+        "added": 95,
+        "removed": 0,
+        "code": true,
+        "tests": true
+      }
+    },
+    {
+      "step": "FC-06",
+      "candidate": {
+        "sha": "0a4214935940a0ccb7bf27c51f68e70aca99e187",
+        "files": 3,
+        "added": 93,
+        "removed": 1,
+        "code": true,
+        "tests": true
+      },
+      "reference": {
+        "sha": "6dd5d464c72bce4a56828151414ef4e641966a2b",
+        "files": 5,
+        "added": 222,
+        "removed": 0,
+        "code": true,
+        "tests": true
+      }
+    },
+    {
+      "step": "FC-07",
+      "candidate": {
+        "sha": "9937e35e97854603cee126a91ed74f1fc7497743",
+        "files": 3,
+        "added": 62,
+        "removed": 1,
+        "code": true,
+        "tests": true
+      },
+      "reference": {
+        "sha": "6da634cb147616927277430688dacf5acf66a81f",
+        "files": 5,
+        "added": 174,
+        "removed": 0,
+        "code": true,
+        "tests": true
+      }
+    },
+    {
+      "step": "FC-08",
+      "candidate": {
+        "sha": "3151bcb6cf80cb9d136978bdea0978217e24cd15",
+        "files": 4,
+        "added": 70,
+        "removed": 1,
+        "code": true,
+        "tests": true
+      },
+      "reference": {
+        "sha": "4ee4ed351130bd95731fa79ea08d291b0ef0c42c",
+        "files": 4,
+        "added": 141,
+        "removed": 0,
+        "code": true,
+        "tests": true
+      }
+    },
+    {
+      "step": "FC-09",
+      "candidate": {
+        "sha": "1047fb4e5b44e6b387ebde4cea9b428817d55d15",
+        "files": 8,
+        "added": 99,
+        "removed": 27,
+        "code": true,
+        "tests": true
+      },
+      "reference": {
+        "sha": "a92c119fbfcf8bc94760fb3bc12c4e83349d0b57",
+        "files": 4,
+        "added": 119,
+        "removed": 0,
+        "code": true,
+        "tests": true
+      }
+    }
+  ],
+  "referenceFix": {
+    "sha": "46bbd037b6be430959564fcfe7c05099bdf1790a",
+    "files": 6,
+    "added": 58,
+    "removed": 0,
+    "code": true,
+    "tests": true
+  }
+}

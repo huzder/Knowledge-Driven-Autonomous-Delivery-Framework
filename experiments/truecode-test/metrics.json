@@ -1,0 +1,388 @@
+{
+  "cli": [
+    [
+      {
+        "step": "FC-01",
+        "model": {
+          "provider": "openai",
+          "name": "gpt-6.3-astra"
+        },
+        "directory": "attempt-001",
+        "contextCharacters": 7411,
+        "contextSHA256": "a59962f127c617ca12d4d319a1030861c986071c2c5be85c12130102d2b874de",
+        "status": "failed",
+        "usage": null,
+        "durationSeconds": 6.998
+      },
+      {
+        "step": "FC-01",
+        "model": {
+          "provider": "openai",
+          "name": "gpt-6.3-astra"
+        },
+        "directory": "attempt-002",
+        "contextCharacters": 7477,
+        "contextSHA256": "3488a7b98338ff63abc6f3fd1a6e448d68e9486b28154f032443b4193e990e8e",
+        "status": "failed",
+        "usage": null,
+        "durationSeconds": 6.782
+      },
+      {
+        "step": "FC-01",
+        "model": {
+          "provider": "openai",
+          "name": "gpt-6.3-astra"
+        },
+        "directory": "attempt-003",
+        "contextCharacters": 7477,
+        "contextSHA256": "3488a7b98338ff63abc6f3fd1a6e448d68e9486b28154f032443b4193e990e8e",
+        "status": "failed",
+        "usage": null,
+        "durationSeconds": 6.52
+      }
+    ],
+    [
+      {
+        "step": "FC-01",
+        "model": {
+          "provider": "openai",
+          "name": "gpt-6.2-sol"
+        },
+        "directory": "attempt-001",
+        "contextCharacters": 7411,
+        "contextSHA256": "a59962f127c617ca12d4d319a1030861c986071c2c5be85c12130102d2b874de",
+        "status": "failed",
+        "usage": null,
+        "durationSeconds": 294.018
+      },
+      {
+        "step": "FC-01",
+        "model": {
+          "provider": "openai",
+          "name": "gpt-6.2-sol"
+        },
+        "directory": "attempt-002",
+        "contextCharacters": 7477,
+        "contextSHA256": "3488a7b98338ff63abc6f3fd1a6e448d68e9486b28154f032443b4193e990e8e",
+        "status": "failed",
+        "usage": null,
+        "durationSeconds": 8.534
+      },
+      {
+        "step": "FC-01",
+        "model": {
+          "provider": "openai",
+          "name": "gpt-6.2-sol"
+        },
+        "directory": "attempt-003",
+        "contextCharacters": 7477,
+        "contextSHA256": "3488a7b98338ff63abc6f3fd1a6e448d68e9486b28154f032443b4193e990e8e",
+        "status": "failed",
+        "usage": null,
+        "durationSeconds": 7.506
+      }
+    ]
+  ],
+  "session": [
+    {
+      "step": "FC-01",
+      "model": {
+        "provider": "session",
+        "name": "codex-chat"
+      },
+      "directory": "attempt-001",
+      "contextCharacters": 7412,
+      "contextSHA256": "be76f96677b1ce495fcf25a0d9763b8348316b088447a33cf71eb6e4b1a885cf",
+      "status": "failed",
+      "usage": null,
+      "generationSeconds": 15.618,
+      "tree": "fbc4600f980d88c39e4d0df0ebc921c5f5414991",
+      "checks": [
+        1
+      ],
+      "durationSeconds": 71.515,
+      "own": {
+        "Passed": 17,
+        "Failed": 16
+      }
+    },
+    {
+      "step": "FC-01",
+      "model": {
+        "provider": "session",
+        "name": "codex-chat"
+      },
+      "directory": "attempt-002",
+      "contextCharacters": 19478,
+      "contextSHA256": "2bd2ef5c8a9e0a4dfab33a6640f05e8d3aad3663f6d053ed24990f55d76cdd30",
+      "status": "failed",
+      "usage": null,
+      "generationSeconds": 9.066,
+      "tree": "fbc4600f980d88c39e4d0df0ebc921c5f5414991",
+      "checks": [
+        1
+      ],
+      "durationSeconds": 41.044,
+      "own": {
+        "Passed": 32,
+        "Failed": 1
+      }
+    },
+    {
+      "step": "FC-01",
+      "model": {
+        "provider": "session",
+        "name": "codex-chat"
+      },
+      "directory": "attempt-003",
+      "contextCharacters": 12360,
+      "contextSHA256": "b1b9422e5266128d71e671b5eba78314b1233289dc94390a1db17bc0b02e225e",
+      "status": "passed",
+      "usage": null,
+      "generationSeconds": 9.58,
+      "tree": "ebfccaa436351c0ff44b9ffad5ac06a8a29ef682",
+      "checks": [
+        0
+      ],
+      "durationSeconds": 60.625,
+      "own": {
+        "Passed": 33
+      },
+      "original": "450b3252769971db9f11677fbc4e2e62da26ee73",
+      "published": "6130f8c443e0121d034dc49c999149032f5a516e"
+    },
+    {
+      "step": "FC-02",
+      "model": {
+        "provider": "session",
+        "name": "codex-chat"
+      },
+      "directory": "attempt-004",
+      "contextCharacters": 10216,
+      "contextSHA256": "df8864d22011e355c522047b5db33dc2511a1ba76bb6beac425531fd7577d8e7",
+      "status": "passed",
+      "usage": null,
+      "generationSeconds": 5.542,
+      "tree": "42103c9ecea130de97f1210427038f73c397f135",
+      "checks": [
+        0
+      ],
+      "durationSeconds": 44.323,
+      "own": {
+        "Passed": 34
+      },
+      "original": "4d5c9ed1ff334d423878da08518515f733437603",
+      "published": "0403c27c52ed8a4d433463b7d3ae3d9878c50b59"
+    },
+    {
+      "step": "FC-03",
+      "model": {
+        "provider": "session",
+        "name": "codex-chat"
+      },
+      "directory": "attempt-005",
+      "contextCharacters": 10573,
+      "contextSHA256": "5657b9ce102d57cb3dd857c0380d2be63256336082d258752deab1c3eb8312b6",
+      "status": "passed",
+      "usage": null,
+      "generationSeconds": 2.522,
+      "tree": "ea167dfa67d8cfcad1ba9af00579dfc33521d5e0",
+      "checks": [
+        0
+      ],
+      "durationSeconds": 41.722,
+      "own": {
+        "Passed": 35
+      },
+      "original": "319acd6719a362daea43ee0450367c91bfbe4045",
+      "published": "7d7e42ef443fbf3472bfcf32fa7bb269d669d7d8"
+    },
+    {
+      "step": "FC-04",
+      "model": {
+        "provider": "session",
+        "name": "codex-chat"
+      },
+      "directory": "attempt-006",
+      "contextCharacters": 10966,
+      "contextSHA256": "4dbc7cecbb3da129fbbb597012263c48a0451fa5be453a5bbb4d1e17684d2b11",
+      "status": "passed",
+      "usage": null,
+      "generationSeconds": 87.279,
+      "tree": "6951ce881c997415246d1e977869cc4555413445",
+      "checks": [
+        0
+      ],
+      "durationSeconds": 131.756,
+      "own": {
+        "Passed": 36
+      },
+      "original": "4f1c690af59c79d384d2f8ff651062078c799555",
+      "published": "bba2890f4b928b8cc61cef59f16c2770c57b632a"
+    },
+    {
+      "step": "FC-05",
+      "model": {
+        "provider": "session",
+        "name": "codex-chat"
+      },
+      "directory": "attempt-007",
+      "contextCharacters": 10841,
+      "contextSHA256": "8afefaf0cff9459ae64dcd93cbea7456f9398d2ede569edb42942efa45ccd77c",
+      "status": "passed",
+      "usage": null,
+      "generationSeconds": 5.545,
+      "tree": "906a8bc3a41b5d3f883ad8af1c525b054833fd97",
+      "checks": [
+        0
+      ],
+      "durationSeconds": 47.584,
+      "own": {
+        "Passed": 37
+      },
+      "original": "2622f2812b1e70a60f0d5b0390803b897bf92074",
+      "published": "d7553bfcb2ef982de96a34a559968cc6bfe25efa"
+    },
+    {
+      "step": "FC-06",
+      "model": {
+        "provider": "session",
+        "name": "codex-chat"
+      },
+      "directory": "attempt-008",
+      "contextCharacters": 11861,
+      "contextSHA256": "5027a5fbce67299496d10674cf8f28d17097526e47c61add4bce98054ffebd9c",
+      "status": "passed",
+      "usage": null,
+      "generationSeconds": 3.025,
+      "tree": "c0c4a9695c0987f193f503ccc0a02bc71c31559d",
+      "checks": [
+        0
+      ],
+      "durationSeconds": 47.242,
+      "own": {
+        "Passed": 38
+      },
+      "original": "787b8eec322e2e88edc8ba55e5b77111664e18dc",
+      "published": "0a4214935940a0ccb7bf27c51f68e70aca99e187"
+    },
+    {
+      "step": "FC-07",
+      "model": {
+        "provider": "session",
+        "name": "codex-chat"
+      },
+      "directory": "attempt-009",
+      "contextCharacters": 11735,
+      "contextSHA256": "2a8492aad68ec0d018b91fd9f2cbfe04e0bffc7f302a366e30b9382462d48cee",
+      "status": "passed",
+      "usage": null,
+      "generationSeconds": 3.521,
+      "tree": "1c56c044bc8b699bf6349bd5265b7b8ca5c2b639",
+      "checks": [
+        0
+      ],
+      "durationSeconds": 55.116,
+      "own": {
+        "Passed": 39
+      },
+      "original": "ba8ee10352a86da9c482ea2ce683902f26de4d48",
+      "published": "9937e35e97854603cee126a91ed74f1fc7497743"
+    },
+    {
+      "step": "FC-08",
+      "model": {
+        "provider": "session",
+        "name": "codex-chat"
+      },
+      "directory": "attempt-010",
+      "contextCharacters": 12021,
+      "contextSHA256": "a7c67e9ecb3d6bff5fb2b00c33713d28fa0120e7062dd50dfbe3a8070eb58eb6",
+      "status": "passed",
+      "usage": null,
+      "generationSeconds": 6.081,
+      "tree": "8a1f3f75f0694e5b815ca1994551c2ad036132b2",
+      "checks": [
+        0
+      ],
+      "durationSeconds": 99.913,
+      "own": {
+        "Passed": 40
+      },
+      "original": "93a8f076ae61260ddd4016b90fa84d2f1e636fcb",
+      "published": "3151bcb6cf80cb9d136978bdea0978217e24cd15"
+    },
+    {
+      "step": "FC-09",
+      "model": {
+        "provider": "session",
+        "name": "codex-chat"
+      },
+      "directory": "attempt-011",
+      "contextCharacters": 11361,
+      "contextSHA256": "30b7bd27295d41abe7a249fc2429219b8057da5160f3dcd414949d8a6e8d6ec2",
+      "status": "failed",
+      "usage": null,
+      "generationSeconds": 6.16,
+      "tree": "77d17c769d59289cdd0aeaf2eb97df2fb416a6cd",
+      "checks": [
+        1
+      ],
+      "durationSeconds": 113.075,
+      "own": {
+        "Passed": 41
+      }
+    },
+    {
+      "step": "FC-09",
+      "model": {
+        "provider": "session",
+        "name": "codex-chat"
+      },
+      "directory": "attempt-012",
+      "contextCharacters": 13777,
+      "contextSHA256": "e5b7258aee15a7ba0aba2486e2c2d6d28ac05dc78612ddde52c5501c74a5893f",
+      "status": "failed",
+      "usage": null,
+      "generationSeconds": 54.998,
+      "tree": "77d17c769d59289cdd0aeaf2eb97df2fb416a6cd",
+      "checks": [
+        1
+      ],
+      "durationSeconds": 475.907,
+      "own": {
+        "Passed": 41
+      },
+      "acceptance": {
+        "Passed": 223,
+        "Failed": 3
+      }
+    },
+    {
+      "step": "FC-09",
+      "model": {
+        "provider": "session",
+        "name": "codex-chat"
+      },
+      "directory": "attempt-013",
+      "contextCharacters": 23427,
+      "contextSHA256": "c22f74cf6d4a954e497f367455e123e2693c0a5310e6c58a2ae3954b4ceafd0c",
+      "status": "passed",
+      "usage": null,
+      "generationSeconds": 4.119,
+      "tree": "d2c735e3c04b7f129d8b91f87875d5a3175d95ed",
+      "checks": [
+        0
+      ],
+      "durationSeconds": 345.275,
+      "own": {
+        "Passed": 41
+      },
+      "acceptance": {
+        "Passed": 226
+      },
+      "original": "106eaa639d74ee86b3bfb9feeeef9eb7d8dec1c2",
+      "published": "1047fb4e5b44e6b387ebde4cea9b428817d55d15"
+    }
+  ]
+}
