@@ -13,9 +13,9 @@ public sealed class FeatureCatalogTests
     public void PreservesCoordinateSuffixAndEscapedPipesAndIgnoresFencedExample()
     {
         var markdown = string.Join("\n", "```md", Table, "| BAD-01 | a | b | c | d |", "```",
-                                   Table, @"| ECA-11a | очередь | 3 места | отменить | A\|B |");
+                                   Table, @"| SHIP-01a | доставка | заказ | рассчитать | A\|B |");
         var row = Assert.Single(FeatureCatalog.ReadTable(markdown, "feature.md"));
-        Assert.Equal(new FeatureCatalog.Case("ECA-11a", "очередь", "3 места", "отменить", "A|B", 8), row);
+        Assert.Equal(new FeatureCatalog.Case("SHIP-01a", "доставка", "заказ", "рассчитать", "A|B", 8), row);
     }
 
     [Theory]
