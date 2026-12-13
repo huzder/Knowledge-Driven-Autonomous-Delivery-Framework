@@ -8,7 +8,6 @@ import os
 from pathlib import Path
 import re
 import secrets
-import shutil
 import subprocess
 import tempfile
 import time
@@ -16,11 +15,26 @@ import xml.etree.ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
 BASE = "b8fdb5d5091e6dbafe2ed91f86476b594fb3f1c7"
+INITIAL = "82363206b17354a247585a42aea3c33c95174319"
+SUITE = "2fd9cda206963f75348f20e7e327ef8dc03ef8ac"
 CASE = re.compile(r"(?<![A-Za-z0-9])([A-Z]+)[_-]([0-9]+[a-z]*)(?=[^a-zA-Z0-9]|$)")
 
 
 def git(repo, *args):
     return subprocess.check_output(["git", "--no-replace-objects", "--no-lazy-fetch", "-C", repo, *args])
+
+
+def suite_file(path):
+    return git(HERE.parents[1], "cat-file", "blob", f"{SUITE}:examples/fitnessclub/{path}")
+
+
+def validate_revision(repo, revision):
+    if not re.fullmatch("[0-9a-f]{40}", revision):
+        raise ValueError("--application-sha requires a full commit SHA")
+    if git(repo, "cat-file", "-t", revision).strip() != b"commit":
+        raise ValueError("Expected an application commit")
+    if git(repo, "merge-base", INITIAL, revision).decode().strip() != INITIAL:
+        raise ValueError(f"Application must descend from {INITIAL}")
 
 
 def restore_tree(repo, revision, root, *paths):
@@ -75,15 +89,22 @@ internal sealed class GeneratedRefundTests : AcceptanceTest
 '''
 
 
-def assemble(repo, root):
-    restore_tree(repo, BASE, root, "FitnessClub.sln", "Common", "DataAccessLayer", "WebApi")
-    restore_tree(repo, BASE, root, "WebApi.Tests/AcceptanceTests", "WebApi.Tests/Usings.cs",
+def assemble(repo, revision, root):
+    restore_tree(repo, revision, root, "Common", "DataAccessLayer", "WebApi")
+    restore_tree(repo, BASE, root, "FitnessClub.sln", "WebApi.Tests/AcceptanceTests", "WebApi.Tests/Usings.cs",
                  "WebApi.Tests/WebApi.Tests.csproj", "WebApi.Tests/Infrastructure/TestDatabase.cs",
                  "WebApi.Tests/Infrastructure/ApiApplicationFactory.cs")
     tests = root / "WebApi.Tests/AcceptanceTests"
-    shutil.copyfile(HERE / "acceptance/QueueAndRefundTests.cs", tests / "QueueAndRefundTests.cs")
-    profile = json.loads((HERE / "acceptance/refund-profile.json").read_text())
+    (tests / "QueueAndRefundTests.cs").write_bytes(suite_file("acceptance/QueueAndRefundTests.cs"))
+    profile = json.loads(suite_file("acceptance/refund-profile.json"))
     (tests / "GeneratedRefundTests.cs").write_text(generate_refunds(repo, profile))
+
+
+def test_digests(root):
+    inputs = root / "WebApi.Tests"
+    return {str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in sorted(inputs.rglob("*"))
+            if path.is_file() and not {"bin", "obj"}.intersection(path.relative_to(inputs).parts)}
 
 
 def container(stack, image, port, options=()):
@@ -101,9 +122,9 @@ def observations(trx):
             for r in root.findall("./t:Results/t:UnitTestResult", ns)]
 
 
-def report(trx, catalog):
+def report(trx, catalog, revision):
     expected = {c["id"] for f in catalog["features"] for c in f["cases"]}
-    required = set(json.loads((HERE / "expected-tests.json").read_text()))
+    required = set(json.loads(suite_file("expected-tests.json")))
     observed = Counter()
     cases = {key: [] for key in sorted(expected)}
     extra = []
@@ -120,7 +141,8 @@ def report(trx, catalog):
         else:
             extra.append(item)
     missing = [key for key, runs in cases.items() if not runs]
-    return {"applicationRevision": BASE, "specificationRevision": catalog["revision"],
+    return {"applicationRevision": revision, "specificationRevision": catalog["revision"],
+            "acceptanceRevision": SUITE,
             "missingTests": sorted(required - observed.keys()),
             "unexpectedTests": sorted(observed.keys() - required),
             "repeatedTests": sorted(name for name, count in observed.items() if count > 1),
@@ -128,6 +150,7 @@ def report(trx, catalog):
 
 
 def run(args):
+    validate_revision(args.repo, args.application_sha)
     out = Path(args.output).resolve()
     out.mkdir(parents=True, exist_ok=False)
     with tempfile.TemporaryDirectory(prefix="kdaf-fitness-") as directory, ExitStack() as stack:
@@ -135,9 +158,11 @@ def run(args):
         cli = HERE.parents[1] / "src/Kdaf.Cli/bin/Debug/net10.0/kdaf.dll"
         catalog = json.loads(subprocess.check_output(
             ["dotnet", cli, "bootstrap", args.repo, BASE]))
-        if catalog != json.loads((HERE / "cases.json").read_text()):
+        if catalog != json.loads(suite_file("cases.json")):
             raise ValueError("Stored scenario catalog differs from the pinned Git source")
-        assemble(args.repo, root)
+        assemble(args.repo, args.application_sha, root)
+        digests = test_digests(root)
+        (out / "tests.json").write_text(json.dumps(digests, indent=2) + "\n")
         secret = secrets.token_hex(24)
         pg, port = container(stack, "postgres:16-alpine", 5432, ["-e", f"POSTGRES_PASSWORD={secret}"])
         redis, rport = container(stack, "redis:7-alpine", 6379)
@@ -157,7 +182,16 @@ def run(args):
                                    str(out), "--logger", f"trx;LogFileName={name}.trx"], cwd=root, env=env)
 
         result = execute("acceptance", "TestCategory=Acceptance")
-        matrix = report(out / "acceptance.trx", catalog)
+        if digests != test_digests(root):
+            raise RuntimeError("Test inputs changed during execution")
+        if not (out / "acceptance.trx").is_file():
+            raise RuntimeError("No acceptance results. Check the build and test output.")
+        matrix = report(out / "acceptance.trx", catalog, args.application_sha)
+        assemblies = root / "WebApi.Tests/bin/Debug/net9.0"
+        matrix["assemblySHA256"] = {
+            name: hashlib.sha256((assemblies / f"{name}.dll").read_bytes()).hexdigest()
+            for name in ["WebApi", "DataAccessLayer", "Common", "WebApi.Tests"]
+        }
         (out / "coverage.json").write_text(json.dumps(matrix, ensure_ascii=False, indent=2) + "\n")
         print(matrix["outcomes"], "missing:", matrix["missing"])
         if (result.returncode or set(matrix["outcomes"]) != {"Passed"} or
@@ -186,5 +220,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("repo", help="Local truecode-test Git repository")
     parser.add_argument("output", help="New results directory")
+    parser.add_argument("--application-sha", type=str.lower, default=BASE,
+                        help="Full application commit SHA. Defaults to the published baseline.")
     parser.add_argument("--check-mutant", action="store_true", help="Verify the refund boundary detects a SQL mutation")
-    raise SystemExit(run(parser.parse_args()))
+    arguments = parser.parse_args()
+    if arguments.check_mutant and arguments.application_sha != BASE:
+        parser.error("--check-mutant requires the published baseline")
+    try:
+        raise SystemExit(run(arguments))
+    except (ValueError, subprocess.CalledProcessError, RuntimeError) as error:
+        parser.exit(1, f"{error}\n")
