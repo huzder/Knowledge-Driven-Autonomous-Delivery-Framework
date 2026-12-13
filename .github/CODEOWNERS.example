@@ -1,0 +1,14 @@
+# Replace with actual owners, then save as .github/CODEOWNERS.
+*                            @org/framework
+/project/knowledge/          @org/knowledge
+/project/knowledge/domain/   @org/domain
+/project/changes/            @org/domain
+/project/policies/           @org/assurance
+/project/adapters/           @org/assurance
+/project/project.json        @org/assurance
+/.github/                    @org/assurance
+/AGENTS.md                   @org/assurance
+/contracts/                  @org/assurance
+/src/                        @org/assurance
+/scripts/                    @org/assurance
+/tests/                      @org/assurance

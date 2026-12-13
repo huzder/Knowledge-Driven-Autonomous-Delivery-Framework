@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "mode": "manual",
+  "maxAttemptsPerPhase": 2,
+  "maxContextTokensPerPhase": 6000,
+  "maxLlmCallsPerIteration": 0,
+  "maxParallelTasks": 1,
+  "requireDecision": [
+    "unresolvedConflict",
+    "missingNorm",
+    "criticalInvariant",
+    "irreversibleMigration",
+    "architectureChange",
+    "budgetExceeded",
+    "verificationBlocked",
+    "freeze",
+    "merge",
+    "publish"
+  ]
+}

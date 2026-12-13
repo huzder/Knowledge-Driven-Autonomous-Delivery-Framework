@@ -1,0 +1,1353 @@
+{
+  "projectId": "FitnessClub",
+  "status": "illustrative",
+  "snapshot": {
+    "kind": "zip",
+    "sha256": "a0429a8a815e0ad6f6ef6e4d3f828734477f344f7234a693b6b452c949715419",
+    "gitCommit": null
+  },
+  "inventory": {
+    "path": "inventory.json",
+    "sha256": "e6164a28a788cf3a81d81397d13a35e4f0494309a0f8e009339312a09f0cb01a"
+  },
+  "method": {
+    "scope": "Ручной разбор отмены брони и карта восьми запрошенных операций. Остальные правила выборочны. Код проекта не запускался. Нормы не утверждены.",
+    "evidence": "Пути внутри ZIP. Строки с 1, границы включены. Хеши файлов в inventory.json. Ссылки на ID в пределах этой версии каталога.",
+    "invalidation": "При изменении источника или области пересмотреть зависимые утверждения, связи и выводы. Новый хеш не подтверждает прежние координаты автоматически.",
+    "operations": "Исследованы объявления маршрутов в C# архива, регистрация WebApi и три файла C# тестового проекта MSTest. Отсутствие свидетельства относится только к этому снимку."
+  },
+  "operations": [
+    {
+      "id": "create-enrollment",
+      "method": "POST",
+      "route": "/enrollments",
+      "view": "target",
+      "status": "proposed",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            186,
+            186
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            183,
+            237
+          ]
+        }
+      ],
+      "handler": "not-found-in-snapshot",
+      "testScenario": "not-found-in-snapshot"
+    },
+    {
+      "id": "resize-enrollment",
+      "method": "POST",
+      "route": "/enrollments/{id}/seats",
+      "view": "target",
+      "status": "proposed",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            244,
+            244
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            241,
+            288
+          ]
+        }
+      ],
+      "handler": "not-found-in-snapshot",
+      "testScenario": "not-found-in-snapshot"
+    },
+    {
+      "id": "cancel-enrollment",
+      "method": "POST",
+      "route": "/enrollments/{id}/cancel",
+      "view": "target",
+      "status": "proposed",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            295,
+            295
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            292,
+            338
+          ]
+        }
+      ],
+      "handler": "not-found-in-snapshot",
+      "testScenario": "not-found-in-snapshot"
+    },
+    {
+      "id": "get-enrollment",
+      "method": "GET",
+      "route": "/enrollments/{id}",
+      "view": "target",
+      "status": "proposed",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            345,
+            345
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            342,
+            382
+          ]
+        }
+      ],
+      "handler": "not-found-in-snapshot",
+      "testScenario": "not-found-in-snapshot"
+    },
+    {
+      "id": "get-schedule",
+      "method": "GET",
+      "route": "/schedule",
+      "view": "target",
+      "status": "proposed",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            389,
+            389
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            386,
+            435
+          ]
+        }
+      ],
+      "handler": "not-found-in-snapshot",
+      "testScenario": "not-found-in-snapshot"
+    },
+    {
+      "id": "get-room-load",
+      "method": "GET",
+      "route": "/analytics/load",
+      "view": "target",
+      "status": "proposed",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            442,
+            442
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            439,
+            485
+          ]
+        }
+      ],
+      "handler": "not-found-in-snapshot",
+      "testScenario": "not-found-in-snapshot"
+    },
+    {
+      "id": "join-waitlist",
+      "method": "POST",
+      "route": "/enrollments/waitlist",
+      "view": "target",
+      "status": "proposed",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            492,
+            492
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            489,
+            540
+          ]
+        }
+      ],
+      "handler": "not-found-in-snapshot",
+      "testScenario": "not-found-in-snapshot"
+    },
+    {
+      "id": "leave-waitlist",
+      "method": "POST",
+      "route": "/enrollments/waitlist/{id}/cancel",
+      "view": "target",
+      "status": "proposed",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            547,
+            547
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            544,
+            571
+          ]
+        }
+      ],
+      "handler": "not-found-in-snapshot",
+      "testScenario": "not-found-in-snapshot"
+    }
+  ],
+  "claims": [
+    {
+      "id": "TERM-BOOKING",
+      "version": 1,
+      "model": "domain",
+      "scope": "enrollments",
+      "type": "term",
+      "view": "target",
+      "status": "proposed",
+      "claim": "В контрактах бронь обозначается термином enrollment.",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            41,
+            44
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MULTIPLE-BOOKINGS",
+      "version": 1,
+      "model": "domain",
+      "scope": "enrollments",
+      "type": "cardinality",
+      "view": "target",
+      "status": "proposed",
+      "claim": "Один клиент может иметь несколько броней на одно занятие.",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            41,
+            44
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TERM-CLASS",
+      "version": 1,
+      "model": "domain",
+      "scope": "enrollments",
+      "type": "term",
+      "view": "target",
+      "status": "proposed",
+      "claim": "Занятие и бронь имеют разные признаки отмены.",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            46,
+            47
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            354,
+            362
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TIME-UTC",
+      "version": 1,
+      "model": "domain",
+      "scope": "all-eight-operations",
+      "type": "convention",
+      "view": "target",
+      "status": "proposed",
+      "claim": "Моменты времени приводятся к UTC.",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            141,
+            142
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TIME-START",
+      "version": 1,
+      "model": "domain",
+      "scope": "all-eight-operations",
+      "type": "definition",
+      "view": "target",
+      "status": "proposed",
+      "claim": "Момент начала включён в период, когда занятие считается начавшимся.",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            172,
+            172
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NO-MUTATION",
+      "version": 1,
+      "model": "domain",
+      "scope": "all-eight-operations",
+      "type": "invariant",
+      "view": "target",
+      "status": "proposed",
+      "claim": "При отказе занятые места и остаток посещений сохраняются.",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            158,
+            159
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PASS-ONE",
+      "version": 1,
+      "model": "domain",
+      "scope": "membership",
+      "type": "precondition",
+      "view": "target",
+      "status": "proposed",
+      "claim": "Для клиента предполагается ровно один абонемент.",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            35,
+            37
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CANCEL-OWNER",
+      "version": 1,
+      "model": "domain",
+      "scope": "cancel-enrollment",
+      "type": "rule",
+      "view": "target",
+      "status": "proposed",
+      "claim": "Для отсутствующей либо чужой брони предусмотрен ответ 404.",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            313,
+            314
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CANCEL-START",
+      "version": 1,
+      "model": "domain",
+      "scope": "cancel-enrollment",
+      "type": "rule",
+      "view": "target",
+      "status": "proposed",
+      "claim": "Активная бронь на начавшееся занятие без отмены клубом даёт 409 с причиной class-started.",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            172,
+            172
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            315,
+            315
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            326,
+            328
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CANCEL-FULL",
+      "version": 1,
+      "model": "domain",
+      "scope": "cancel-enrollment",
+      "type": "rule",
+      "view": "target",
+      "status": "proposed",
+      "claim": "Для первой отмены собственной активной брони на обычное занятие при запасе времени от двух часов включительно возвращаются все списанные за неё посещения.",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            37,
+            39
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            232,
+            234
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            247,
+            253
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            313,
+            314
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            320,
+            323
+          ]
+        }
+      ],
+      "condition": {
+        "all": [
+          {
+            "field": "isOwner",
+            "equals": true
+          },
+          {
+            "field": "isActive",
+            "equals": true
+          },
+          {
+            "field": "class.isCancelled",
+            "equals": false
+          },
+          {
+            "field": "timeToStart",
+            "type": "duration",
+            "operator": ">=",
+            "value": "PT2H"
+          }
+        ]
+      },
+      "effect": {
+        "field": "refundedVisits",
+        "equalsField": "enrollment.seats"
+      }
+    },
+    {
+      "id": "CANCEL-LATE",
+      "version": 1,
+      "model": "domain",
+      "scope": "cancel-enrollment",
+      "type": "rule",
+      "view": "target",
+      "status": "proposed",
+      "claim": "Если до начала обычного занятия осталось больше нуля и меньше двух часов, при первой отмене возврат равен нулю.",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            172,
+            172
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            315,
+            315
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            324,
+            325
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CANCEL-CLUB",
+      "version": 1,
+      "model": "domain",
+      "scope": "cancel-enrollment",
+      "type": "rule",
+      "view": "target",
+      "status": "proposed",
+      "claim": "При отмене занятия клубом клиент может отменить активную бронь с полным возвратом даже после начала.",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            326,
+            328
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CANCEL-NO-AUTO",
+      "version": 1,
+      "model": "domain",
+      "scope": "cancel-enrollment",
+      "type": "rule",
+      "view": "target",
+      "status": "proposed",
+      "claim": "Сам факт отмены занятия клубом не возвращает посещения автоматически.",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            330,
+            331
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CANCEL-FREE",
+      "version": 1,
+      "model": "domain",
+      "scope": "cancel-enrollment",
+      "type": "rule",
+      "view": "target",
+      "status": "proposed",
+      "claim": "Успешная первая отмена освобождает места данной брони.",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            320,
+            320
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            324,
+            325
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CANCEL-SEATS",
+      "version": 1,
+      "model": "domain",
+      "scope": "cancel-enrollment",
+      "type": "rule",
+      "view": "target",
+      "status": "proposed",
+      "claim": "В отменённой брони сохраняется число мест непосредственно перед отменой.",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            247,
+            253
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            281,
+            285
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            355,
+            356
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            378,
+            378
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CANCEL-REPLAY",
+      "version": 1,
+      "model": "domain",
+      "scope": "cancel-enrollment",
+      "type": "rule",
+      "view": "target",
+      "status": "proposed",
+      "claim": "Повтор успешной отмены возвращает прежний результат без повторной мутации.",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            313,
+            313
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            333,
+            333
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CANCEL-QUEUE",
+      "version": 1,
+      "model": "domain",
+      "scope": "cancel-enrollment",
+      "type": "rule",
+      "view": "target",
+      "status": "proposed",
+      "claim": "В общем случае при освобождении мест ожидание превращается в активную бронь в рамках самой операции отмены.",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            335,
+            338
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            537,
+            540
+          ]
+        }
+      ]
+    },
+    {
+      "id": "QUEUE-ORDER",
+      "version": 1,
+      "model": "domain",
+      "scope": "enrollments-and-waitlist",
+      "type": "rule",
+      "view": "target",
+      "status": "proposed",
+      "claim": "Порядок ожидающих определяется временем постановки.",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            335,
+            338
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            540,
+            540
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NO-CANCELLED-CLASS",
+      "version": 1,
+      "model": "domain",
+      "scope": "enrollments",
+      "type": "rule",
+      "view": "target",
+      "status": "proposed",
+      "claim": "Записаться на отменённое клубом занятие нельзя.",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            46,
+            47
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            235,
+            235
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CAPACITY",
+      "version": 1,
+      "model": "domain",
+      "scope": "enrollments-and-waitlist",
+      "type": "invariant",
+      "view": "target",
+      "status": "proposed",
+      "claim": "Число занятых мест не должно превышать вместимость.",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            582,
+            584
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PASS-BALANCE",
+      "version": 1,
+      "model": "domain",
+      "scope": "enrollments-and-waitlist",
+      "type": "invariant",
+      "view": "target",
+      "status": "proposed",
+      "claim": "Остаток посещений не должен становиться отрицательным.",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            585,
+            585
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEBIT-ONCE",
+      "version": 1,
+      "model": "domain",
+      "scope": "enrollments-and-waitlist",
+      "type": "invariant",
+      "view": "target",
+      "status": "proposed",
+      "claim": "Посещения за одну бронь списываются один раз.",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            586,
+            586
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EF-CLASS",
+      "version": 1,
+      "model": "system",
+      "scope": "classes",
+      "type": "static-fact",
+      "view": "as-is",
+      "status": "observed",
+      "claim": "В конфигурации Class задан фильтр !IsCancelled. Конфигурации подключены из сборки контекста.",
+      "evidence": [
+        {
+          "path": "DataAccessLayer/Configurations/ClassConfiguration.cs",
+          "lines": [
+            28,
+            28
+          ]
+        },
+        {
+          "path": "DataAccessLayer/ClubDbContext.cs",
+          "lines": [
+            23,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EF-READ",
+      "version": 1,
+      "model": "system",
+      "scope": "classes",
+      "type": "static-fact",
+      "view": "as-is",
+      "status": "observed",
+      "claim": "В GetWithEnrollmentsAsync используется запрос к набору занятий с Include и предикатом по ID.",
+      "evidence": [
+        {
+          "path": "DataAccessLayer/Repositories/ClassRepository.cs",
+          "lines": [
+            14,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EF-PASS",
+      "version": 1,
+      "model": "system",
+      "scope": "membership",
+      "type": "static-fact",
+      "view": "as-is",
+      "status": "observed",
+      "claim": "Ссылка passes.user_id на users и обычный индекс обнаружены в исходной миграции. Уникальность user_id не задана.",
+      "evidence": [
+        {
+          "path": "DataAccessLayer/Migrations/20260922072701_Initial.cs",
+          "lines": [
+            68,
+            87
+          ]
+        },
+        {
+          "path": "DataAccessLayer/Migrations/20260922072701_Initial.cs",
+          "lines": [
+            134,
+            137
+          ]
+        },
+        {
+          "path": "DataAccessLayer/Configurations/PassConfiguration.cs",
+          "lines": [
+            20,
+            23
+          ]
+        }
+      ],
+      "originGroup": "ef-initial"
+    },
+    {
+      "id": "EF-ENROLLMENT",
+      "version": 1,
+      "model": "system",
+      "scope": "cancel-enrollment",
+      "type": "static-fact",
+      "view": "as-is",
+      "status": "observed",
+      "claim": "В сущности есть Seats, Status, CancelledAt. Отдельного поля первого результата возврата в этой сущности нет.",
+      "evidence": [
+        {
+          "path": "DataAccessLayer/Entities/Enrollment.cs",
+          "lines": [
+            5,
+            22
+          ]
+        },
+        {
+          "path": "DataAccessLayer/Migrations/20260922072701_Initial.cs",
+          "lines": [
+            89,
+            101
+          ]
+        }
+      ],
+      "originGroup": "ef-initial"
+    },
+    {
+      "id": "SEED-PASS",
+      "version": 1,
+      "model": "system",
+      "scope": "membership",
+      "type": "generator-logic",
+      "view": "as-is",
+      "status": "observed",
+      "claim": "При начальном заполнении генератор создаёт по абонементу на каждого пользователя из списка.",
+      "evidence": [
+        {
+          "path": "DataAccessLayer/Seeding/DatabaseSeeder.cs",
+          "lines": [
+            79,
+            102
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SEED-CLOCK",
+      "version": 1,
+      "model": "system",
+      "scope": "classes",
+      "type": "generator-logic",
+      "view": "as-is",
+      "status": "observed",
+      "claim": "Генератор зависит от наличия пользователей и текущего момента UTC, округлённого вниз до минуты.",
+      "evidence": [
+        {
+          "path": "DataAccessLayer/Seeding/DatabaseSeeder.cs",
+          "lines": [
+            33,
+            40
+          ]
+        },
+        {
+          "path": "DataAccessLayer/Seeding/DatabaseSeeder.cs",
+          "lines": [
+            290,
+            293
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SEED-NEAR",
+      "version": 1,
+      "model": "system",
+      "scope": "cancel-enrollment",
+      "type": "generator-logic",
+      "view": "as-is",
+      "status": "observed",
+      "claim": "Генератор выставляет пять смещений от 20 до 115 минут. Точка ровно 120 минут в этой группе отсутствует.",
+      "evidence": [
+        {
+          "path": "DataAccessLayer/Seeding/DatabaseSeeder.cs",
+          "lines": [
+            126,
+            132
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TEST-HOST",
+      "version": 1,
+      "model": "system",
+      "scope": "all-eight-operations",
+      "type": "test-infrastructure",
+      "view": "as-is",
+      "status": "observed",
+      "claim": "Найдены тестовая фабрика, инициализация и очистка окружения.",
+      "evidence": [
+        {
+          "path": "WebApi.Tests/ApiApplicationFactory.cs",
+          "lines": [
+            7,
+            20
+          ]
+        },
+        {
+          "path": "WebApi.Tests/TestDatabase.cs",
+          "lines": [
+            23,
+            44
+          ]
+        },
+        {
+          "path": "WebApi.Tests/TestDatabase.cs",
+          "lines": [
+            46,
+            75
+          ]
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "TIME-START",
+      "relation": "qualifies",
+      "to": "CANCEL-START",
+      "basis": "Равенство now и startsAt относится к уже начавшемуся занятию."
+    },
+    {
+      "from": "CANCEL-CLUB",
+      "relation": "exception-to",
+      "to": "CANCEL-START",
+      "basis": "Явное исключение при отмене занятия клубом."
+    },
+    {
+      "from": "CANCEL-CLUB",
+      "relation": "exception-to",
+      "to": "CANCEL-LATE",
+      "basis": "При отмене занятия клубом ограничение двух часов снято."
+    },
+    {
+      "from": "CANCEL-FREE",
+      "relation": "triggers",
+      "to": "CANCEL-QUEUE",
+      "basis": "Места могут немедленно заняться другой бронью."
+    },
+    {
+      "from": "CANCEL-QUEUE",
+      "relation": "constrained-by",
+      "to": "CAPACITY",
+      "basis": "При переводе ожидающих в активные брони применимы правила очереди и общие инварианты."
+    },
+    {
+      "from": "CANCEL-QUEUE",
+      "relation": "constrained-by",
+      "to": "PASS-BALANCE",
+      "basis": "При переводе ожидающих в активные брони применимы правила очереди и общие инварианты."
+    },
+    {
+      "from": "CANCEL-QUEUE",
+      "relation": "constrained-by",
+      "to": "DEBIT-ONCE",
+      "basis": "При переводе ожидающих в активные брони применимы правила очереди и общие инварианты."
+    },
+    {
+      "from": "CANCEL-QUEUE",
+      "relation": "constrained-by",
+      "to": "QUEUE-ORDER",
+      "basis": "При переводе ожидающих в активные брони применимы правила очереди и общие инварианты."
+    },
+    {
+      "from": "EF-CLASS",
+      "relation": "may-affect",
+      "to": "EF-READ",
+      "basis": "Фильтр объявлен на запрашиваемой сущности."
+    },
+    {
+      "from": "EF-READ",
+      "relation": "risk-for",
+      "to": "CANCEL-CLUB",
+      "basis": "Если такой запрос будет выбран, нужно проверить видимость отменённых занятий."
+    },
+    {
+      "from": "EF-ENROLLMENT",
+      "relation": "relevant-to",
+      "to": "CANCEL-REPLAY",
+      "basis": "Проверить, откуда будет известен результат первой отмены."
+    },
+    {
+      "from": "EF-PASS",
+      "relation": "does-not-guarantee",
+      "to": "PASS-ONE",
+      "basis": "Внешний ключ и обычный индекс не обеспечивают ровно одну запись на клиента."
+    },
+    {
+      "from": "SEED-PASS",
+      "relation": "illustrates",
+      "to": "PASS-ONE",
+      "basis": "Начальная загрузка демонстрирует допущение."
+    },
+    {
+      "from": "SEED-NEAR",
+      "relation": "fixture-candidate-for",
+      "to": "CANCEL-LATE",
+      "basis": "Условие времени при начальной загрузке ещё не гарантирует наличия активной брони."
+    },
+    {
+      "from": "SEED-NEAR",
+      "relation": "depends-on",
+      "to": "SEED-CLOCK",
+      "basis": "Смещения читаются относительно времени генерации."
+    }
+  ],
+  "findings": [
+    {
+      "id": "COUNT",
+      "kind": "text-inconsistency",
+      "scope": "all-eight-operations",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            8,
+            9
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            128,
+            128
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            133,
+            139
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            168,
+            170
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            448,
+            448
+          ]
+        }
+      ],
+      "question": "Исключение для аналитики названо одно. Какие операции подразумеваются под остальными пятью из восьми?",
+      "owner": "владелец контракта"
+    },
+    {
+      "id": "GAP-PASS",
+      "kind": "guarantee-gap",
+      "scope": "membership",
+      "claims": [
+        "PASS-ONE",
+        "EF-PASS",
+        "SEED-PASS"
+      ],
+      "question": "Где обеспечивается требуемая кардинальность за пределами начальной загрузки?",
+      "owner": "владелец модели данных"
+    },
+    {
+      "id": "FILTER",
+      "kind": "implementation-risk",
+      "scope": "cancel-enrollment",
+      "claims": [
+        "CANCEL-CLUB",
+        "EF-CLASS",
+        "EF-READ"
+      ],
+      "question": "Как проверить чтение брони для отменённого клубом занятия?",
+      "owner": "проектировщик"
+    },
+    {
+      "id": "FIFO",
+      "kind": "open-choice",
+      "scope": "cancel-enrollment",
+      "claims": [
+        "CANCEL-QUEUE",
+        "QUEUE-ORDER",
+        "CAPACITY",
+        "PASS-BALANCE",
+        "DEBIT-ONCE"
+      ],
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            575,
+            590
+          ]
+        }
+      ],
+      "question": "Освободилось одно место, первому нужны два, второму одно. Допускается ли пропуск первого?",
+      "owner": "владелец процесса или уполномоченный проектировщик"
+    },
+    {
+      "id": "CLOSED-QUEUE",
+      "kind": "rule-intersection",
+      "scope": "cancel-enrollment",
+      "claims": [
+        "NO-CANCELLED-CLASS",
+        "CANCEL-CLUB",
+        "CANCEL-QUEUE"
+      ],
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            46,
+            47
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            326,
+            338
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            532,
+            533
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            575,
+            590
+          ]
+        }
+      ],
+      "question": "Что происходит с уже ожидающими, если клиент отменяет бронь на занятие, которое ранее отменил клуб?",
+      "owner": "владелец процесса"
+    },
+    {
+      "id": "IDEM",
+      "kind": "ambiguity",
+      "scope": "join-waitlist",
+      "evidence": [
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            161,
+            166
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            497,
+            497
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            521,
+            521
+          ]
+        },
+        {
+          "path": "ЗАДАНИЕ.md",
+          "lines": [
+            531,
+            531
+          ]
+        }
+      ],
+      "question": "Какой результат ожидается при повторе того же запроса на постановку в очередь с тем же ключом?",
+      "owner": "владелец контракта"
+    }
+  ],
+  "probes": {
+    "scope": "cancel-enrollment",
+    "status": "proposed",
+    "purpose": "Проверка разбора условия и исключения. Это варианты для обсуждения, а не запущенные тесты.",
+    "assumptions": "Первая отмена собственной активной брони на два места, списаны два посещения, запрос авторизован и допустим, очередь пуста. Часы фиксированы. Шаг в секунду выбран для примера.",
+    "cases": [
+      {
+        "secondsUntilStart": 7201,
+        "classCancelled": false,
+        "proposedOutcome": {
+          "statusCode": 200,
+          "refundedVisits": 2
+        },
+        "basedOn": [
+          "CANCEL-FULL",
+          "CANCEL-FREE"
+        ]
+      },
+      {
+        "secondsUntilStart": 7200,
+        "classCancelled": false,
+        "proposedOutcome": {
+          "statusCode": 200,
+          "refundedVisits": 2
+        },
+        "basedOn": [
+          "CANCEL-FULL",
+          "CANCEL-FREE"
+        ]
+      },
+      {
+        "secondsUntilStart": 7199,
+        "classCancelled": false,
+        "proposedOutcome": {
+          "statusCode": 200,
+          "refundedVisits": 0
+        },
+        "basedOn": [
+          "CANCEL-LATE",
+          "CANCEL-FREE"
+        ]
+      },
+      {
+        "secondsUntilStart": 0,
+        "classCancelled": false,
+        "proposedOutcome": {
+          "statusCode": 409,
+          "reason": "class-started"
+        },
+        "basedOn": [
+          "TIME-START",
+          "CANCEL-START",
+          "NO-MUTATION"
+        ]
+      },
+      {
+        "secondsUntilStart": -1,
+        "classCancelled": true,
+        "proposedOutcome": {
+          "statusCode": 200,
+          "refundedVisits": 2
+        },
+        "basedOn": [
+          "CANCEL-CLUB",
+          "CANCEL-FREE"
+        ]
+      }
+    ]
+  },
+  "readiness": {
+    "scope": "cancel-enrollment",
+    "inventory": "ready",
+    "draft": "ready",
+    "publishRule": {
+      "status": "waiting_for_review",
+      "why": [
+        "Нет решения владельца",
+        "FIFO",
+        "CLOSED-QUEUE"
+      ]
+    },
+    "compile": {
+      "status": "blocked",
+      "why": [
+        "В профиле integer-minimum/1 нет правил времени, переходов состояния и нескольких эффектов"
+      ]
+    },
+    "implementAutonomously": {
+      "status": "blocked",
+      "why": [
+        "Нет утверждённого снимка и делегированной области приложения"
+      ]
+    },
+    "verify": {
+      "status": "blocked",
+      "why": [
+        "Нет проверяемого SHA и независимого протокола на сборке"
+      ]
+    }
+  }
+}

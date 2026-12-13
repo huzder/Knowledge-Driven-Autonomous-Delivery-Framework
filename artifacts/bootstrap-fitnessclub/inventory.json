@@ -1,0 +1,1726 @@
+{
+  "projectId": "FitnessClub",
+  "status": "illustrative",
+  "snapshot": {
+    "kind": "zip",
+    "sha256": "a0429a8a815e0ad6f6ef6e4d3f828734477f344f7234a693b6b452c949715419",
+    "gitCommit": null
+  },
+  "method": {
+    "scope": "Все обычные файлы ZIP и выборочные фрагменты. Статическое чтение без запуска проекта. Разметка иллюстративная, не утверждена владельцем.",
+    "computed": "Пути и байты прочитаны из ZIP. Хеш снимка рассчитан по байтам ZIP, хеш каждого файла по его несжатым байтам. Размеры даны в байтах.",
+    "coordinates": "Число строк рассчитано после декодирования UTF-8 с учётом BOM методом splitlines(). Диапазоны фрагментов включают обе границы, отсчёт с единицы. Допустимы вложенные фрагменты.",
+    "proposed": "Идентификатор проекта, format, project, roles, origin, handling, reason, выбор фрагментов и их границы предложены вручную. Классификатор не запускался.",
+    "origin": "authored — предположительно авторский материал, generated — есть маркер автогенерации, unknown — происхождение не установлено.",
+    "handling": {
+      "local": "Локальный разбор.",
+      "redact": "Разбор с исключением чувствительных значений.",
+      "metadata-only": "Только метаданные и координаты."
+    },
+    "precedence": "Если несколько ограничений пересекаются, применяется самое строгое из metadata-only, redact и local в указанном порядке. Разметка не даёт разрешения на выполнение команд или передачу данных."
+  },
+  "files": [
+    {
+      "path": ".config/dotnet-tools.json",
+      "sha256": "a25d67ad5d3eeee353475c735771a9c4eeba98085455c3bfbde3c19bf5b8d5cc",
+      "bytes": 193,
+      "lines": 13,
+      "format": "json",
+      "project": "solution",
+      "roles": [
+        "tool-manifest",
+        "migration-tool"
+      ],
+      "origin": "unknown",
+      "handling": "local",
+      "reason": "Манифест локальных инструментов включает dotnet-ef."
+    },
+    {
+      "path": ".editorconfig",
+      "sha256": "bbc76193c4653e7c0fbaac7c2604cfa6ee6453cfb914b74a10c2ada175330d00",
+      "bytes": 355,
+      "lines": 17,
+      "format": "text",
+      "project": "solution",
+      "roles": [
+        "editor-policy"
+      ],
+      "origin": "unknown",
+      "handling": "local",
+      "reason": "Задаёт параметры форматирования файлов."
+    },
+    {
+      "path": ".gitattributes",
+      "sha256": "bacb67413343b7211f55073e376921821b7f6c5e336ff05b558f9e03d5e8c4f0",
+      "bytes": 22,
+      "lines": 1,
+      "format": "text",
+      "project": "solution",
+      "roles": [
+        "git-policy"
+      ],
+      "origin": "unknown",
+      "handling": "local",
+      "reason": "Атрибуты Git для файлов проекта."
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "1c838dae07b9fcc1e947938ccc4e40aa955cee02be8d5bb140e0ccf9abf67328",
+      "bytes": 48,
+      "lines": 6,
+      "format": "text",
+      "project": "solution",
+      "roles": [
+        "git-policy",
+        "exclusion-patterns"
+      ],
+      "origin": "unknown",
+      "handling": "local",
+      "reason": "Шаблоны исключений Git не задают права чтения."
+    },
+    {
+      "path": "Common/Caching/ICacheService.cs",
+      "sha256": "d74fbdf8594a2d0497f5ae9e76f00fe2431c133e77d8434e7b798d73ec30a45d",
+      "bytes": 307,
+      "lines": 10,
+      "format": "csharp",
+      "project": "Common",
+      "roles": [
+        "cache-contract"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Интерфейс операций кэша."
+    },
+    {
+      "path": "Common/Caching/RedisCacheService.cs",
+      "sha256": "4983bb28e1817f6d80eba167b08f6b82ff4ec35774eef64244477b8d9ef5eb07",
+      "bytes": 1305,
+      "lines": 42,
+      "format": "csharp",
+      "project": "Common",
+      "roles": [
+        "cache-adapter",
+        "redis"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Реализация кэша получает соединение Redis и срок хранения."
+    },
+    {
+      "path": "Common/Common.csproj",
+      "sha256": "64b468597e90427c3dfad87c3f8ee977c82786336a5a6cfdac8021e2173edee6",
+      "bytes": 496,
+      "lines": 15,
+      "format": "msbuild",
+      "project": "Common",
+      "roles": [
+        "project-manifest",
+        "dependencies"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Библиотека с зависимостями EF Core и Redis."
+    },
+    {
+      "path": "Common/Database/Interfaces/IEntity.cs",
+      "sha256": "2f00d0839d90e5e247a4ddc78007a699c1d160821b79addecd60e02b544ca2b7",
+      "bytes": 95,
+      "lines": 6,
+      "format": "csharp",
+      "project": "Common",
+      "roles": [
+        "entity-contract"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Общий интерфейс сущностей."
+    },
+    {
+      "path": "Common/Database/Repositories/Generic/GenericRepository.cs",
+      "sha256": "032b37e6c0b9aab41cefb176b79b3d1ffb53f974cfca8a3aed363d6d5c47c113",
+      "bytes": 2047,
+      "lines": 73,
+      "format": "csharp",
+      "project": "Common",
+      "roles": [
+        "repository-implementation",
+        "data-access"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Обобщённые операции чтения и изменения через DbSet."
+    },
+    {
+      "path": "Common/Database/Repositories/Generic/IGenericRepository.cs",
+      "sha256": "78f423040ebaad91ae2cf4ee62b02ad9522937bba4a1a725d48579e43aada343",
+      "bytes": 881,
+      "lines": 28,
+      "format": "csharp",
+      "project": "Common",
+      "roles": [
+        "repository-contract"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Обобщённый интерфейс репозитория."
+    },
+    {
+      "path": "Common/Database/UnitOfWork/UnitOfWorkBase.cs",
+      "sha256": "08884a0f12b931ad72d931cfbbf2a5954042ecd1cc91289d06bdcd39ab983127",
+      "bytes": 1707,
+      "lines": 60,
+      "format": "csharp",
+      "project": "Common",
+      "roles": [
+        "unit-of-work",
+        "repository-factory",
+        "persistence"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Общий контекст, создание репозиториев и сохранение изменений."
+    },
+    {
+      "path": "DataAccessLayer/ClubDbContext.cs",
+      "sha256": "4d046a12f533b976fe198913857f1c2370eae6ce001852f78a0fb128b4fc04dd",
+      "bytes": 693,
+      "lines": 27,
+      "format": "csharp",
+      "project": "DataAccessLayer",
+      "roles": [
+        "ef-context",
+        "model-registration"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Пять наборов сущностей и подключение конфигураций из сборки."
+    },
+    {
+      "path": "DataAccessLayer/Configurations/ClassConfiguration.cs",
+      "sha256": "2797bebdd5e3a6095a9510e2bde6be9571c41f07e277ae06db3e9ce030a7202c",
+      "bytes": 1124,
+      "lines": 30,
+      "format": "csharp",
+      "project": "DataAccessLayer",
+      "roles": [
+        "ef-mapping",
+        "schema-definition",
+        "foreign-key",
+        "query-filter"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Связь с залом и фильтр отменённых занятий."
+    },
+    {
+      "path": "DataAccessLayer/Configurations/EnrollmentConfiguration.cs",
+      "sha256": "0a61053d5cfa4917002c16e8726b5cfc945ae960d9a4182c8df3ef3cd6f811b4",
+      "bytes": 1248,
+      "lines": 33,
+      "format": "csharp",
+      "project": "DataAccessLayer",
+      "roles": [
+        "ef-mapping",
+        "schema-definition",
+        "foreign-key"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Связи брони с пользователем и занятием."
+    },
+    {
+      "path": "DataAccessLayer/Configurations/PassConfiguration.cs",
+      "sha256": "77d988af41b2454622710ea3eb94b7f27fc24a856441c16d183e1ced0a2129a1",
+      "bytes": 819,
+      "lines": 25,
+      "format": "csharp",
+      "project": "DataAccessLayer",
+      "roles": [
+        "ef-mapping",
+        "schema-definition",
+        "foreign-key"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Дата без времени и связь с пользователем."
+    },
+    {
+      "path": "DataAccessLayer/Configurations/RoomConfiguration.cs",
+      "sha256": "c4955429292ac0784b42794d129f2a1cf5d53f98802a0eba3b0bcad09400aed3",
+      "bytes": 527,
+      "lines": 18,
+      "format": "csharp",
+      "project": "DataAccessLayer",
+      "roles": [
+        "ef-mapping",
+        "schema-definition"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Ключ и обязательное название зала."
+    },
+    {
+      "path": "DataAccessLayer/Configurations/UserConfiguration.cs",
+      "sha256": "71d32d82730b33fd6f61a266b879575808cf0355e501e821ce73e795bfb81413",
+      "bytes": 811,
+      "lines": 21,
+      "format": "csharp",
+      "project": "DataAccessLayer",
+      "roles": [
+        "ef-mapping",
+        "schema-definition"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Отображение атрибутов пользователя и роли."
+    },
+    {
+      "path": "DataAccessLayer/DataAccessLayer.csproj",
+      "sha256": "8c9140a6903a4dd204475786bff97f075a88a168592632cca319477ca25f0ae8",
+      "bytes": 857,
+      "lines": 23,
+      "format": "msbuild",
+      "project": "DataAccessLayer",
+      "roles": [
+        "project-manifest",
+        "dependencies",
+        "database-provider"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Ссылки на Common, EF Core и провайдер PostgreSQL."
+    },
+    {
+      "path": "DataAccessLayer/Entities/Class.cs",
+      "sha256": "f5bd0aa3848b25474e3a8968c4a6af1748da65dbc765d1bd7023f4e8d119593d",
+      "bytes": 553,
+      "lines": 24,
+      "format": "csharp",
+      "project": "DataAccessLayer",
+      "roles": [
+        "persistence-entity",
+        "domain-term"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Занятие, время, вместимость, признак отмены и связанные брони."
+    },
+    {
+      "path": "DataAccessLayer/Entities/Enrollment.cs",
+      "sha256": "e91fdddd93df7c2001fac34051bef75855938e2a7256b5155a0c4638add5ee18",
+      "bytes": 467,
+      "lines": 22,
+      "format": "csharp",
+      "project": "DataAccessLayer",
+      "roles": [
+        "persistence-entity",
+        "domain-term"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Бронь, число мест, состояние и отметки времени."
+    },
+    {
+      "path": "DataAccessLayer/Entities/Pass.cs",
+      "sha256": "c69a7973bc2f701484e23a5b262cab292c804ec640bda9e47b52ad596a9f3947",
+      "bytes": 281,
+      "lines": 14,
+      "format": "csharp",
+      "project": "DataAccessLayer",
+      "roles": [
+        "persistence-entity",
+        "domain-term"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Абонемент, остаток посещений и дата окончания."
+    },
+    {
+      "path": "DataAccessLayer/Entities/Room.cs",
+      "sha256": "16b299766ca4cc91cab91d3e92581719e29bcd62ac8fbcabae8402dd68e49adb",
+      "bytes": 194,
+      "lines": 10,
+      "format": "csharp",
+      "project": "DataAccessLayer",
+      "roles": [
+        "persistence-entity",
+        "domain-term"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Зал с идентификатором и названием."
+    },
+    {
+      "path": "DataAccessLayer/Entities/User.cs",
+      "sha256": "59971f6933d1b12bf0638ed697dfde867337f3a0bfba46f19c8e4b97280c8f9f",
+      "bytes": 348,
+      "lines": 16,
+      "format": "csharp",
+      "project": "DataAccessLayer",
+      "roles": [
+        "persistence-entity",
+        "domain-term"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Пользователь, атрибуты входа и роль."
+    },
+    {
+      "path": "DataAccessLayer/Migrations/20260922072701_Initial.Designer.cs",
+      "sha256": "a3b20e6b8674f03dfe9f078ec8725dd5fe3cf3bd3fed0c80636e5613578c2905",
+      "bytes": 8759,
+      "lines": 236,
+      "format": "csharp",
+      "project": "DataAccessLayer",
+      "roles": [
+        "migration-metadata",
+        "derived-model"
+      ],
+      "origin": "generated",
+      "handling": "local",
+      "reason": "Признак автогенерации и описание целевой модели начальной миграции."
+    },
+    {
+      "path": "DataAccessLayer/Migrations/20260922072701_Initial.cs",
+      "sha256": "133f530c45963c8e9fa280113915f532acf43cc8b82a8813eec88953cb8888ef",
+      "bytes": 7136,
+      "lines": 159,
+      "format": "csharp",
+      "project": "DataAccessLayer",
+      "roles": [
+        "ef-migration",
+        "schema-change",
+        "schema-rollback"
+      ],
+      "origin": "unknown",
+      "handling": "local",
+      "reason": "Начальное создание таблиц и индексов, отдельный метод отката."
+    },
+    {
+      "path": "DataAccessLayer/Migrations/ClubDbContextModelSnapshot.cs",
+      "sha256": "058926ca082ae9056bd87cc67e5233d4a1dcf60480720b4881d25f9b705e4311",
+      "bytes": 8668,
+      "lines": 233,
+      "format": "csharp",
+      "project": "DataAccessLayer",
+      "roles": [
+        "ef-snapshot",
+        "derived-model"
+      ],
+      "origin": "generated",
+      "handling": "local",
+      "reason": "Признак автогенерации и снимок модели EF Core."
+    },
+    {
+      "path": "DataAccessLayer/Repositories/ClassRepository.cs",
+      "sha256": "93a97c34a50d8b4e743cc453385aed60204e7970c65842cec802d581df8fb41a",
+      "bytes": 566,
+      "lines": 20,
+      "format": "csharp",
+      "project": "DataAccessLayer",
+      "roles": [
+        "repository-implementation",
+        "data-access"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Реализация чтения занятия с бронями."
+    },
+    {
+      "path": "DataAccessLayer/Repositories/EnrollmentRepository.cs",
+      "sha256": "bb1f34e21c9b3e36340ceb4bb05cf03c548845f192e74fd87f9417d3b52b7460",
+      "bytes": 574,
+      "lines": 20,
+      "format": "csharp",
+      "project": "DataAccessLayer",
+      "roles": [
+        "repository-implementation",
+        "data-access"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Реализация чтения броней пользователя."
+    },
+    {
+      "path": "DataAccessLayer/Repositories/IClassRepository.cs",
+      "sha256": "66c1bf2e9a5e70983377d6459c77e6bd21ad36f31ba926ab658179ce7f79a979",
+      "bytes": 276,
+      "lines": 9,
+      "format": "csharp",
+      "project": "DataAccessLayer",
+      "roles": [
+        "repository-contract"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Интерфейс чтения занятия с бронями."
+    },
+    {
+      "path": "DataAccessLayer/Repositories/IEnrollmentRepository.cs",
+      "sha256": "0f6380c7b4543acf72db7339b38f196096e8bfeca33277cf533179d72e6f10c8",
+      "bytes": 291,
+      "lines": 9,
+      "format": "csharp",
+      "project": "DataAccessLayer",
+      "roles": [
+        "repository-contract"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Интерфейс чтения броней пользователя."
+    },
+    {
+      "path": "DataAccessLayer/Repositories/IPassRepository.cs",
+      "sha256": "0d337ff19f0058e6f77976cca0c60199e09a5368427c54c52b13dd20e2104d09",
+      "bytes": 268,
+      "lines": 9,
+      "format": "csharp",
+      "project": "DataAccessLayer",
+      "roles": [
+        "repository-contract"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Интерфейс чтения абонемента пользователя."
+    },
+    {
+      "path": "DataAccessLayer/Repositories/IRoomRepository.cs",
+      "sha256": "b54f2be9ed4edd6c8dd0087d4e8b6cfd364837e43311489cce62a5bbfbb8c760",
+      "bytes": 190,
+      "lines": 8,
+      "format": "csharp",
+      "project": "DataAccessLayer",
+      "roles": [
+        "repository-contract"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Интерфейс доступа к залам через общий репозиторий."
+    },
+    {
+      "path": "DataAccessLayer/Repositories/PassRepository.cs",
+      "sha256": "faf43d1604c5c55c4325a7ddb0c16c911bb13dbc085e6bc5471779612a825b6f",
+      "bytes": 507,
+      "lines": 18,
+      "format": "csharp",
+      "project": "DataAccessLayer",
+      "roles": [
+        "repository-implementation",
+        "data-access"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Реализация чтения абонемента пользователя."
+    },
+    {
+      "path": "DataAccessLayer/Repositories/RoomRepository.cs",
+      "sha256": "bedad9601a6024716e9bab6be747af98c0de64a2bc7bc303807ca1cebd0b9d70",
+      "bytes": 322,
+      "lines": 13,
+      "format": "csharp",
+      "project": "DataAccessLayer",
+      "roles": [
+        "repository-implementation",
+        "data-access"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Реализация доступа к залам через общий репозиторий."
+    },
+    {
+      "path": "DataAccessLayer/Seeding/DatabaseSeeder.cs",
+      "sha256": "d65acc209fd750ee846c12182a59cd896d0b1aeef1f065e0199014cea43bfe46",
+      "bytes": 9501,
+      "lines": 294,
+      "format": "csharp",
+      "project": "DataAccessLayer",
+      "roles": [
+        "seed-generator",
+        "fixture-candidate",
+        "clock-dependent",
+        "sensitive-content"
+      ],
+      "origin": "authored",
+      "handling": "redact",
+      "reason": "Генератор начальных состояний зависит от времени и содержит данные для входа."
+    },
+    {
+      "path": "DataAccessLayer/UnitOfWork/UnitOfWork.cs",
+      "sha256": "b2ce116651d42685ad95d9a09c7febe0c8d60a39ba29b40d69d25dbe4a833381",
+      "bytes": 990,
+      "lines": 33,
+      "format": "csharp",
+      "project": "DataAccessLayer",
+      "roles": [
+        "unit-of-work",
+        "repository-factory"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Интерфейс и реализация доступа к четырём репозиториям."
+    },
+    {
+      "path": "FitnessClub.sln",
+      "sha256": "dfdd0d51a3556cd5bf668d6b357e2b3fa57375f261c5a080cf80bf6cecf20d99",
+      "bytes": 5091,
+      "lines": 76,
+      "format": "sln",
+      "project": "solution",
+      "roles": [
+        "solution-manifest",
+        "project-membership"
+      ],
+      "origin": "unknown",
+      "handling": "local",
+      "reason": "Перечисляет проекты решения и конфигурации сборки."
+    },
+    {
+      "path": "README.md",
+      "sha256": "79599a73a00e00739bb1d4b039edffa1e31dc5d25d8af21068073968126b9bc4",
+      "bytes": 1570,
+      "lines": 52,
+      "format": "markdown",
+      "project": "solution",
+      "roles": [
+        "runbook",
+        "migration-guide",
+        "test-guide",
+        "sensitive-content"
+      ],
+      "origin": "authored",
+      "handling": "redact",
+      "reason": "Рядом с инструкциями по запуску приведены данные для входа."
+    },
+    {
+      "path": "WebApi.Tests/ApiApplicationFactory.cs",
+      "sha256": "c17ac33f14a402e616c09c12f5f946d008a1988f40c306d0e5c88ed559c84aec",
+      "bytes": 729,
+      "lines": 22,
+      "format": "csharp",
+      "project": "WebApi.Tests",
+      "roles": [
+        "test-infrastructure",
+        "test-host"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Фабрика тестового приложения переопределяет окружение и подключения."
+    },
+    {
+      "path": "WebApi.Tests/TestDatabase.cs",
+      "sha256": "5ceb7f246ff1062a3a3c4d90cf62d7a46eabf731bb55e78234a44ee7eb521241",
+      "bytes": 2531,
+      "lines": 76,
+      "format": "csharp",
+      "project": "WebApi.Tests",
+      "roles": [
+        "test-infrastructure",
+        "database-lifecycle",
+        "cache-reset",
+        "sensitive-content"
+      ],
+      "origin": "authored",
+      "handling": "redact",
+      "reason": "Подключения и действия при подготовке и завершении прогона. Отдельного сценария нет."
+    },
+    {
+      "path": "WebApi.Tests/Usings.cs",
+      "sha256": "359f7205d347efd85ba0bb5b3f4a71a2a68115e9c3fb745869924dcc61b0b7ec",
+      "bytes": 60,
+      "lines": 1,
+      "format": "csharp",
+      "project": "WebApi.Tests",
+      "roles": [
+        "test-infrastructure",
+        "imports"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Общий импорт тестового проекта."
+    },
+    {
+      "path": "WebApi.Tests/WebApi.Tests.csproj",
+      "sha256": "e91508e3804c0366508bff2af285e10af7357f1b5abbaf87757adbffa5d14cec",
+      "bytes": 1159,
+      "lines": 29,
+      "format": "msbuild",
+      "project": "WebApi.Tests",
+      "roles": [
+        "project-manifest",
+        "test-project",
+        "dependencies"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Признак тестового проекта, пакеты MSTest и ссылки на проекты приложения."
+    },
+    {
+      "path": "WebApi/Auth/AccessTokenService.cs",
+      "sha256": "59a184a29695d91e0df5cdd2e1c8638280801d515b44a6ca1119d432f7fcb8b6",
+      "bytes": 1282,
+      "lines": 47,
+      "format": "csharp",
+      "project": "WebApi",
+      "roles": [
+        "authentication",
+        "token-issuer"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Создаёт ответ с токеном по данным пользователя."
+    },
+    {
+      "path": "WebApi/Auth/JwtOptions.cs",
+      "sha256": "a66c1d0779b4a8f73ebc807ea491573b5d8aa9c5c0b01e41c0a697136e82a2b2",
+      "bytes": 255,
+      "lines": 12,
+      "format": "csharp",
+      "project": "WebApi",
+      "roles": [
+        "configuration-contract",
+        "authentication"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Описание параметров токена без значений окружения."
+    },
+    {
+      "path": "WebApi/Auth/LoginRequest.cs",
+      "sha256": "c559ad2addc5520b3d6a0d1777a01051c47d619af82865c69fd4b38c507e26a5",
+      "bytes": 240,
+      "lines": 12,
+      "format": "csharp",
+      "project": "WebApi",
+      "roles": [
+        "request-contract",
+        "input-validation"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Модель входа с обязательными полями."
+    },
+    {
+      "path": "WebApi/Auth/LoginResponse.cs",
+      "sha256": "5e8ff739bb96f544ae45ac9f7c61b7224509da4614f92822ebe96f52381e7e6f",
+      "bytes": 161,
+      "lines": 8,
+      "format": "csharp",
+      "project": "WebApi",
+      "roles": [
+        "response-contract",
+        "authentication"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Модель результата входа со сроком действия."
+    },
+    {
+      "path": "WebApi/Controllers/AuthController.cs",
+      "sha256": "5c6b6bb548ac5920dad8816618696116a560848a9bbc0bc4cc923745d2639ca9",
+      "bytes": 1473,
+      "lines": 50,
+      "format": "csharp",
+      "project": "WebApi",
+      "roles": [
+        "controller",
+        "implemented-endpoint",
+        "authentication"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Контроллер реализует операцию входа."
+    },
+    {
+      "path": "WebApi/Controllers/BaseApiController.cs",
+      "sha256": "d5a446d845dd679c71d286b21253b602feeacc5a7624e562f50fbfd2c51cf145",
+      "bytes": 371,
+      "lines": 13,
+      "format": "csharp",
+      "project": "WebApi",
+      "roles": [
+        "controller-base",
+        "authorization-helper"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Извлекает идентификатор пользователя и проверяет роль."
+    },
+    {
+      "path": "WebApi/Middleware/ExceptionHandlingMiddleware.cs",
+      "sha256": "2f3acf565951f21b0b15972a1f58cbe09374bf4bf70be3e91b85d5f4576ee4a1",
+      "bytes": 1598,
+      "lines": 53,
+      "format": "csharp",
+      "project": "WebApi",
+      "roles": [
+        "middleware",
+        "error-handling"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Обрабатывает исключения с помощью службы ProblemDetails."
+    },
+    {
+      "path": "WebApi/Program.cs",
+      "sha256": "992db3188cee41c1121226607a1e18335c64a0cf14e60d2eecd26718cbdf40f4",
+      "bytes": 2806,
+      "lines": 91,
+      "format": "csharp",
+      "project": "WebApi",
+      "roles": [
+        "entry-point",
+        "dependency-registration",
+        "request-pipeline",
+        "migration-runner",
+        "seed-runner"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Составляет приложение, регистрирует зависимости и инициирует изменения базы при запуске."
+    },
+    {
+      "path": "WebApi/Properties/launchSettings.json",
+      "sha256": "3c027eff44b37bd882109e8aef09fe984b2114cbc10e6b9d5083b240f530de0f",
+      "bytes": 257,
+      "lines": 12,
+      "format": "json",
+      "project": "WebApi",
+      "roles": [
+        "launch-configuration"
+      ],
+      "origin": "unknown",
+      "handling": "metadata-only",
+      "reason": "Файл параметров локального запуска. Значения исключены."
+    },
+    {
+      "path": "WebApi/WebApi.csproj",
+      "sha256": "3ea4f1d6994a7a7d4628c8e92de80f5fa793e38927ad125ac14cbe28595af4e9",
+      "bytes": 853,
+      "lines": 23,
+      "format": "msbuild",
+      "project": "WebApi",
+      "roles": [
+        "project-manifest",
+        "dependencies",
+        "web-host"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Веб-проект со ссылками на Common и DataAccessLayer."
+    },
+    {
+      "path": "WebApi/appsettings.json",
+      "sha256": "4169ad33a2fd10ef3706fb37e2099411f58388295fb0920ed2f255598f18aa29",
+      "bytes": 534,
+      "lines": 20,
+      "format": "json",
+      "project": "WebApi",
+      "roles": [
+        "runtime-configuration",
+        "sensitive-content"
+      ],
+      "origin": "unknown",
+      "handling": "metadata-only",
+      "reason": "Конфигурация приложения. Значения исключены."
+    },
+    {
+      "path": "docker-compose.yml",
+      "sha256": "bce8c896e927692479d02598d607c4d07b917197c560db1ec833abb2773c0d43",
+      "bytes": 512,
+      "lines": 24,
+      "format": "yaml",
+      "project": "solution",
+      "roles": [
+        "deployment-descriptor",
+        "infrastructure",
+        "sensitive-content"
+      ],
+      "origin": "authored",
+      "handling": "redact",
+      "reason": "Описывает зависимости от PostgreSQL и Redis. Переменные окружения требуют фильтрации."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "sha256": "d43aff1c88d839e6dcd3031a525c9eb04e1cb7adec769313ee8e19f6a63c8b8f",
+      "bytes": 35528,
+      "lines": 609,
+      "format": "markdown",
+      "project": "solution",
+      "roles": [
+        "domain-description",
+        "existing-state",
+        "target-requirements",
+        "api-contract",
+        "engineering-constraints",
+        "open-decisions",
+        "delivery-instructions"
+      ],
+      "origin": "authored",
+      "handling": "local",
+      "reason": "Обзор исходного состояния, восемь требуемых операций, общие правила и условия сдачи."
+    }
+  ],
+  "fragments": [
+    {
+      "path": "DataAccessLayer/ClubDbContext.cs",
+      "lines": [
+        13,
+        25
+      ],
+      "roles": [
+        "ef-context",
+        "model-registration"
+      ],
+      "handling": "local",
+      "reason": "Наборы сущностей и подключение конфигураций из сборки."
+    },
+    {
+      "path": "DataAccessLayer/Configurations/ClassConfiguration.cs",
+      "lines": [
+        18,
+        26
+      ],
+      "roles": [
+        "ef-mapping",
+        "foreign-key"
+      ],
+      "handling": "local",
+      "reason": "Временные поля, вместимость и связь с залом."
+    },
+    {
+      "path": "DataAccessLayer/Configurations/ClassConfiguration.cs",
+      "lines": [
+        28,
+        28
+      ],
+      "roles": [
+        "query-filter",
+        "visibility-rule"
+      ],
+      "handling": "local",
+      "reason": "Глобальный фильтр исключает отменённые занятия."
+    },
+    {
+      "path": "DataAccessLayer/Configurations/EnrollmentConfiguration.cs",
+      "lines": [
+        15,
+        31
+      ],
+      "roles": [
+        "ef-mapping",
+        "foreign-key"
+      ],
+      "handling": "local",
+      "reason": "Статус брони, число мест и связи с пользователем и занятием."
+    },
+    {
+      "path": "DataAccessLayer/Configurations/PassConfiguration.cs",
+      "lines": [
+        17,
+        23
+      ],
+      "roles": [
+        "ef-mapping",
+        "foreign-key",
+        "cardinality"
+      ],
+      "handling": "local",
+      "reason": "Дата и связь с пользователем без ограничения единственности абонемента."
+    },
+    {
+      "path": "DataAccessLayer/Migrations/20260922072701_Initial.cs",
+      "lines": [
+        13,
+        117
+      ],
+      "roles": [
+        "schema-change",
+        "table-definition",
+        "primary-key",
+        "foreign-key"
+      ],
+      "handling": "local",
+      "reason": "Создание пяти таблиц и ключей в прямой миграции."
+    },
+    {
+      "path": "DataAccessLayer/Migrations/20260922072701_Initial.cs",
+      "lines": [
+        119,
+        137
+      ],
+      "roles": [
+        "schema-change",
+        "index-definition"
+      ],
+      "handling": "local",
+      "reason": "Создание четырёх индексов без требования уникальности."
+    },
+    {
+      "path": "DataAccessLayer/Migrations/20260922072701_Initial.cs",
+      "lines": [
+        141,
+        157
+      ],
+      "roles": [
+        "schema-rollback"
+      ],
+      "handling": "local",
+      "reason": "Операции обратной миграции."
+    },
+    {
+      "path": "DataAccessLayer/Repositories/ClassRepository.cs",
+      "lines": [
+        16,
+        18
+      ],
+      "roles": [
+        "data-access",
+        "query"
+      ],
+      "handling": "local",
+      "reason": "Чтение занятия с бронями с учётом фильтра модели."
+    },
+    {
+      "path": "DataAccessLayer/Repositories/PassRepository.cs",
+      "lines": [
+        16,
+        16
+      ],
+      "roles": [
+        "data-access",
+        "query"
+      ],
+      "handling": "local",
+      "reason": "Выбор первого совпадения по владельцу абонемента."
+    },
+    {
+      "path": "DataAccessLayer/Seeding/DatabaseSeeder.cs",
+      "lines": [
+        9,
+        9
+      ],
+      "roles": [
+        "sensitive-content"
+      ],
+      "handling": "metadata-only",
+      "reason": "Значение для входа исключено."
+    },
+    {
+      "path": "DataAccessLayer/Seeding/DatabaseSeeder.cs",
+      "lines": [
+        11,
+        29
+      ],
+      "roles": [
+        "seed-parameters"
+      ],
+      "handling": "redact",
+      "reason": "Размеры исходных наборов и справочные списки."
+    },
+    {
+      "path": "DataAccessLayer/Seeding/DatabaseSeeder.cs",
+      "lines": [
+        33,
+        40
+      ],
+      "roles": [
+        "seed-guard",
+        "clock-dependent",
+        "pseudorandom"
+      ],
+      "handling": "redact",
+      "reason": "Условие пропуска, заданное начальное число генератора и текущий момент UTC."
+    },
+    {
+      "path": "DataAccessLayer/Seeding/DatabaseSeeder.cs",
+      "lines": [
+        52,
+        77
+      ],
+      "roles": [
+        "account-seeding",
+        "sensitive-content"
+      ],
+      "handling": "metadata-only",
+      "reason": "Подготовка учётных записей. Содержимое исключено."
+    },
+    {
+      "path": "DataAccessLayer/Seeding/DatabaseSeeder.cs",
+      "lines": [
+        79,
+        102
+      ],
+      "roles": [
+        "pass-seeding",
+        "fixture-candidate"
+      ],
+      "handling": "redact",
+      "reason": "Генерация абонементов, в том числе с малым остатком и истёкшим сроком."
+    },
+    {
+      "path": "DataAccessLayer/Seeding/DatabaseSeeder.cs",
+      "lines": [
+        104,
+        135
+      ],
+      "roles": [
+        "class-seeding",
+        "fixture-candidate",
+        "temporal-boundary"
+      ],
+      "handling": "redact",
+      "reason": "Совпадающее начало, отменённые и близкие по времени занятия."
+    },
+    {
+      "path": "DataAccessLayer/Seeding/DatabaseSeeder.cs",
+      "lines": [
+        137,
+        174
+      ],
+      "roles": [
+        "enrollment-seeding",
+        "fixture-candidate"
+      ],
+      "handling": "redact",
+      "reason": "Создание броней разных состояний с условием пропуска."
+    },
+    {
+      "path": "DataAccessLayer/Seeding/DatabaseSeeder.cs",
+      "lines": [
+        176,
+        217
+      ],
+      "roles": [
+        "capacity-fixture",
+        "fixture-candidate"
+      ],
+      "handling": "redact",
+      "reason": "Попытка заполнить занятия до заданного остатка свободных мест."
+    },
+    {
+      "path": "DataAccessLayer/Seeding/DatabaseSeeder.cs",
+      "lines": [
+        219,
+        252
+      ],
+      "roles": [
+        "repeated-enrollment-fixture",
+        "fixture-candidate"
+      ],
+      "handling": "redact",
+      "reason": "При наличии ресурсов создаётся пара броней одного клиента на одно занятие."
+    },
+    {
+      "path": "DataAccessLayer/Seeding/DatabaseSeeder.cs",
+      "lines": [
+        258,
+        293
+      ],
+      "roles": [
+        "seed-helper",
+        "temporal-semantics"
+      ],
+      "handling": "redact",
+      "reason": "Расчёт времён и подбор абонемента для генерации данных."
+    },
+    {
+      "path": "README.md",
+      "lines": [
+        5,
+        22
+      ],
+      "roles": [
+        "runbook",
+        "startup",
+        "reset"
+      ],
+      "handling": "redact",
+      "reason": "Порядок запуска и сброса окружения."
+    },
+    {
+      "path": "README.md",
+      "lines": [
+        24,
+        31
+      ],
+      "roles": [
+        "migration-guide"
+      ],
+      "handling": "redact",
+      "reason": "Сведения о работе с миграциями."
+    },
+    {
+      "path": "README.md",
+      "lines": [
+        33,
+        40
+      ],
+      "roles": [
+        "test-guide"
+      ],
+      "handling": "redact",
+      "reason": "Указания по запуску тестов и окружению."
+    },
+    {
+      "path": "README.md",
+      "lines": [
+        42,
+        52
+      ],
+      "roles": [
+        "sensitive-content"
+      ],
+      "handling": "metadata-only",
+      "reason": "Раздел данных для входа исключён из анализа содержимого."
+    },
+    {
+      "path": "WebApi.Tests/ApiApplicationFactory.cs",
+      "lines": [
+        7,
+        19
+      ],
+      "roles": [
+        "test-infrastructure",
+        "test-host"
+      ],
+      "handling": "local",
+      "reason": "Фабрика настраивает тестовое окружение и источники подключений."
+    },
+    {
+      "path": "WebApi.Tests/TestDatabase.cs",
+      "lines": [
+        9,
+        21
+      ],
+      "roles": [
+        "connection-configuration",
+        "sensitive-content"
+      ],
+      "handling": "metadata-only",
+      "reason": "Параметры подключений исключены."
+    },
+    {
+      "path": "WebApi.Tests/TestDatabase.cs",
+      "lines": [
+        23,
+        44
+      ],
+      "roles": [
+        "test-infrastructure",
+        "database-setup"
+      ],
+      "handling": "redact",
+      "reason": "Подготовка отдельной базы при инициализации тестовой сборки."
+    },
+    {
+      "path": "WebApi.Tests/TestDatabase.cs",
+      "lines": [
+        46,
+        57
+      ],
+      "roles": [
+        "test-infrastructure",
+        "cache-reset"
+      ],
+      "handling": "redact",
+      "reason": "Очистка базы Redis при подготовке тестов."
+    },
+    {
+      "path": "WebApi.Tests/TestDatabase.cs",
+      "lines": [
+        59,
+        75
+      ],
+      "roles": [
+        "test-infrastructure",
+        "database-cleanup"
+      ],
+      "handling": "redact",
+      "reason": "Завершение прогона и удаление тестовой базы."
+    },
+    {
+      "path": "WebApi/Program.cs",
+      "lines": [
+        23,
+        38
+      ],
+      "roles": [
+        "dependency-registration",
+        "database-provider",
+        "cache-registration"
+      ],
+      "handling": "local",
+      "reason": "Регистрация контроллеров, контекста данных и кэша."
+    },
+    {
+      "path": "WebApi/Program.cs",
+      "lines": [
+        42,
+        64
+      ],
+      "roles": [
+        "dependency-registration",
+        "authentication",
+        "authorization"
+      ],
+      "handling": "local",
+      "reason": "Подключение проверки токена и авторизации."
+    },
+    {
+      "path": "WebApi/Program.cs",
+      "lines": [
+        66,
+        77
+      ],
+      "roles": [
+        "request-pipeline",
+        "routing"
+      ],
+      "handling": "local",
+      "reason": "Порядок обработчиков запросов и подключение маршрутов."
+    },
+    {
+      "path": "WebApi/Program.cs",
+      "lines": [
+        79,
+        87
+      ],
+      "roles": [
+        "startup-side-effects",
+        "migration-runner",
+        "seed-runner"
+      ],
+      "handling": "local",
+      "reason": "Подключение к Redis, применение миграций и вызов генератора данных."
+    },
+    {
+      "path": "docker-compose.yml",
+      "lines": [
+        2,
+        14
+      ],
+      "roles": [
+        "infrastructure",
+        "database-service",
+        "sensitive-content"
+      ],
+      "handling": "metadata-only",
+      "reason": "Описание службы PostgreSQL. Значения параметров исключены."
+    },
+    {
+      "path": "docker-compose.yml",
+      "lines": [
+        16,
+        24
+      ],
+      "roles": [
+        "infrastructure",
+        "cache-service"
+      ],
+      "handling": "redact",
+      "reason": "Описание службы Redis и настройки окружения."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        3,
+        9
+      ],
+      "roles": [
+        "existing-state",
+        "target-scope"
+      ],
+      "handling": "local",
+      "reason": "Описание стартового проекта и требуемого расширения."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        30,
+        57
+      ],
+      "roles": [
+        "domain-description",
+        "glossary",
+        "business-rules"
+      ],
+      "handling": "local",
+      "reason": "Термины предметной области, отношения и допустимые состояния."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        61,
+        73
+      ],
+      "roles": [
+        "existing-state",
+        "infrastructure",
+        "test-infrastructure"
+      ],
+      "handling": "local",
+      "reason": "Авторское описание поставленной основы, включая пустой тестовый проект."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        77,
+        87
+      ],
+      "roles": [
+        "engineering-constraints",
+        "contract-compatibility",
+        "test-obligation"
+      ],
+      "handling": "local",
+      "reason": "Ограничения формата запросов, ответов и требование тестов."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        89,
+        106
+      ],
+      "roles": [
+        "engineering-constraints",
+        "migration-policy",
+        "seed-preservation"
+      ],
+      "handling": "local",
+      "reason": "Разделяет разрешённые изменения схемы и сохранение начальных данных."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        108,
+        112
+      ],
+      "roles": [
+        "coding-convention",
+        "decision-recording"
+      ],
+      "handling": "local",
+      "reason": "Требование к фиксации решений, оставленных на усмотрение исполнителя."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        114,
+        118
+      ],
+      "roles": [
+        "illustrative-code"
+      ],
+      "handling": "local",
+      "reason": "Пример оформления решения внутри документа."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        120,
+        122
+      ],
+      "roles": [
+        "existing-state",
+        "extension-point"
+      ],
+      "handling": "local",
+      "reason": "Описаны возможности дополнения слоя доступа к данным."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        126,
+        131
+      ],
+      "roles": [
+        "shared-rule",
+        "routing"
+      ],
+      "handling": "local",
+      "reason": "Указана общая область действия маршрутов."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        133,
+        139
+      ],
+      "roles": [
+        "shared-rule",
+        "authorization",
+        "ambiguity"
+      ],
+      "handling": "local",
+      "reason": "Число прочих операций в описании ролей требует сверки с общим числом маршрутов."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        141,
+        146
+      ],
+      "roles": [
+        "shared-rule",
+        "temporal-semantics"
+      ],
+      "handling": "local",
+      "reason": "Различает моменты времени и календарные даты."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        148,
+        156
+      ],
+      "roles": [
+        "shared-rule",
+        "error-contract"
+      ],
+      "handling": "local",
+      "reason": "Формат ошибок и исключения для инфраструктурных ответов."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        158,
+        159
+      ],
+      "roles": [
+        "shared-rule",
+        "state-invariant"
+      ],
+      "handling": "local",
+      "reason": "Ограничивает изменения состояния при отказе."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        161,
+        166
+      ],
+      "roles": [
+        "shared-rule",
+        "idempotency"
+      ],
+      "handling": "local",
+      "reason": "Описывает повтор создания брони."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        168,
+        170
+      ],
+      "roles": [
+        "shared-rule",
+        "rate-limit"
+      ],
+      "handling": "local",
+      "reason": "Общий лимит запросов по восьми операциям."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        172,
+        179
+      ],
+      "roles": [
+        "shared-rule",
+        "temporal-semantics",
+        "identifier-validation"
+      ],
+      "handling": "local",
+      "reason": "Граница начала занятия, идентификаторы и срок абонемента."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        183,
+        237
+      ],
+      "roles": [
+        "target-operation",
+        "api-contract",
+        "create-enrollment"
+      ],
+      "handling": "local",
+      "reason": "Создание брони и причины отказа."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        241,
+        288
+      ],
+      "roles": [
+        "target-operation",
+        "api-contract",
+        "resize-enrollment"
+      ],
+      "handling": "local",
+      "reason": "Изменение числа мест с пересчётом остатка."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        292,
+        338
+      ],
+      "roles": [
+        "target-operation",
+        "api-contract",
+        "cancel-enrollment"
+      ],
+      "handling": "local",
+      "reason": "Отмена брони, возврат посещений и передача мест очереди."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        322,
+        328
+      ],
+      "roles": [
+        "business-rule",
+        "temporal-boundary",
+        "exception"
+      ],
+      "handling": "local",
+      "reason": "Порог возврата посещений и исключение для отмены занятия клубом."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        335,
+        338
+      ],
+      "roles": [
+        "business-rule",
+        "cross-operation-effect"
+      ],
+      "handling": "local",
+      "reason": "Связь отмены брони и продвижения очереди."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        342,
+        382
+      ],
+      "roles": [
+        "target-operation",
+        "api-contract",
+        "get-enrollment"
+      ],
+      "handling": "local",
+      "reason": "Получение карточки и требования к актуальности."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        386,
+        435
+      ],
+      "roles": [
+        "target-operation",
+        "api-contract",
+        "get-schedule"
+      ],
+      "handling": "local",
+      "reason": "Расписание, фильтры, постраничное чтение и агрегация мест."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        439,
+        485
+      ],
+      "roles": [
+        "target-operation",
+        "api-contract",
+        "get-room-load"
+      ],
+      "handling": "local",
+      "reason": "Доступ к сводке по залам и правила агрегации."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        489,
+        540
+      ],
+      "roles": [
+        "target-operation",
+        "api-contract",
+        "join-waitlist"
+      ],
+      "handling": "local",
+      "reason": "Постановка в очередь и условия отказа."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        544,
+        571
+      ],
+      "roles": [
+        "target-operation",
+        "api-contract",
+        "leave-waitlist"
+      ],
+      "handling": "local",
+      "reason": "Выход из очереди и повторный вызов."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        575,
+        580
+      ],
+      "roles": [
+        "open-decisions",
+        "decision-recording"
+      ],
+      "handling": "local",
+      "reason": "Автор отмечает намеренно незаданные пересечения правил."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        582,
+        586
+      ],
+      "roles": [
+        "cross-operation-invariant"
+      ],
+      "handling": "local",
+      "reason": "Вместимость, неотрицательный остаток и однократное списание."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        588,
+        590
+      ],
+      "roles": [
+        "contract-extension"
+      ],
+      "handling": "local",
+      "reason": "Обозначены условия расширения причин отказа."
+    },
+    {
+      "path": "ЗАДАНИЕ.md",
+      "lines": [
+        594,
+        609
+      ],
+      "roles": [
+        "delivery-instructions"
+      ],
+      "handling": "local",
+      "reason": "Условия сдачи и ожидания к описанию решения."
+    }
+  ]
+}

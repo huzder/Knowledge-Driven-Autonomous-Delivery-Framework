@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "changeId": "SHIP-01",
+  "operation": "replaceMinimum",
+  "baseVersion": 1,
+  "target": {
+    "schemaVersion": 1,
+    "id": "SHIP-FREE",
+    "version": 2,
+    "scope": "checkout/standard",
+    "view": "target",
+    "status": "accepted",
+    "evidence": {
+      "source": "changes/SHIP-01/request.md",
+      "revision": "product-7",
+      "locator": "§1"
+    },
+    "input": "cartTotal",
+    "unit": "RUB",
+    "minimum": 3000
+  },
+  "coverageVersion": 1,
+  "fixtures": [4200]
+}

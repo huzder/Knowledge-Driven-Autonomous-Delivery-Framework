@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "projectId": "<project>",
+  "iterationId": "<change>",
+  "knowledgeBaseRevision": "<commit>",
+  "productMergeRevision": "<verified commit>",
+  "acceptanceSha256": "<sha256>",
+  "verificationRef": "<trusted run>",
+  "reviewRefs": ["<review permalink>"],
+  "candidates": [
+    {
+      "id": "<knowledge ID>",
+      "version": 1,
+      "model": "system",
+      "type": "contract",
+      "scope": "<bounded context>",
+      "view": "as-is",
+      "status": "proposed",
+      "claim": "<atomic statement>",
+      "provenance": {"actor": "<identity>", "originGroup": "<independent source>"},
+      "evidence": [{"source": "<path>", "revision": "<commit>", "locator": "<symbol>"}],
+      "links": [{"relation": "implements", "targetId": "<rule ID>", "targetVersion": 1}],
+      "invalidateOn": ["<contract or source change>"],
+      "conflicts": []
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+name: Изменение поведения
+description: Сформулировать запрос с источниками и границами применимости
+title: "[Feature] "
+body:
+  - type: input
+    id: scope
+    attributes:
+      label: Продукт и бизнес-процесс
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: Какое поведение требуется и почему
+      description: Укажите пример, контрпример и то, что должно остаться без изменений.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Источники и разногласия
+      description: Укажите ID правил, редакции документов и нерешённые вопросы. Не вставляйте секреты и персональные данные.
+  - type: textarea
+    id: risks
+    attributes:
+      label: Риски и ограничения
+      description: Отметьте влияние на данные, доступ, интеграции и необратимые операции.

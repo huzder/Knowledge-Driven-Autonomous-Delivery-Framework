@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "default": {
+    "provider": "<provider-id>",
+    "model": "<model-id>"
+  },
+  "phases": {
+    "implement": {
+      "provider": "<coding-provider-id>",
+      "model": "<coding-model-id>"
+    }
+  }
+}

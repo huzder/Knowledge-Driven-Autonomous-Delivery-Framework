@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Kdaf.Cli/Kdaf.Cli.csproj" />
+    <Project Path="src/Kdaf.Core/Kdaf.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Kdaf.Tests/Kdaf.Tests.csproj" />
+    <Project Path="examples/checkout/Checkout.csproj" />
+  </Folder>
+</Solution>

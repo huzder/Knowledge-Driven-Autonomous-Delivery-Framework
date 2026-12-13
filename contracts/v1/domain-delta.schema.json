@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "integer"
+    },
+    "changeId": {
+      "type": "string"
+    },
+    "operation": {
+      "type": "string"
+    },
+    "baseVersion": {
+      "type": "integer"
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "view": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string"
+            },
+            "revision": {
+              "type": "string"
+            },
+            "locator": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "revision",
+            "locator"
+          ],
+          "additionalProperties": false
+        },
+        "input": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "minimum": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "version",
+        "scope",
+        "view",
+        "status",
+        "evidence",
+        "input",
+        "unit",
+        "minimum"
+      ],
+      "additionalProperties": false
+    },
+    "coverageVersion": {
+      "type": "integer"
+    },
+    "fixtures": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "changeId",
+    "operation",
+    "baseVersion",
+    "target",
+    "coverageVersion",
+    "fixtures"
+  ],
+  "additionalProperties": false
+}

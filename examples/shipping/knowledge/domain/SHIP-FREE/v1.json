@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "SHIP-FREE",
+  "version": 1,
+  "scope": "checkout/standard",
+  "view": "target",
+  "status": "accepted",
+  "evidence": {
+    "source": "terms.md",
+    "revision": "terms-1",
+    "locator": "§1"
+  },
+  "input": "cartTotal",
+  "unit": "RUB",
+  "minimum": 5000
+}

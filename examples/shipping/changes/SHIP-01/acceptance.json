@@ -1,0 +1,45 @@
+{
+  "compiler": "integer-minimum/1",
+  "projectId": "shop",
+  "changeId": "SHIP-01",
+  "ruleId": "SHIP-FREE",
+  "baseVersion": 1,
+  "targetVersion": 2,
+  "input": "cartTotal",
+  "unit": "RUB",
+  "inputsSha256": "bae5e47bfc9a8df2e7adb25096110fa9264de262b3776978c7d19f1e22b86373",
+  "scenarios": [
+    {
+      "value": 0,
+      "expected": false
+    },
+    {
+      "value": 2999,
+      "expected": false
+    },
+    {
+      "value": 3000,
+      "expected": true
+    },
+    {
+      "value": 3001,
+      "expected": true
+    },
+    {
+      "value": 4200,
+      "expected": true
+    },
+    {
+      "value": 4999,
+      "expected": true
+    },
+    {
+      "value": 5000,
+      "expected": true
+    },
+    {
+      "value": 5001,
+      "expected": true
+    }
+  ]
+}

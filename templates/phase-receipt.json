@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "projectId": "<project>",
+  "iterationId": "<change>",
+  "sequence": 1,
+  "phase": "formalize",
+  "attempt": 1,
+  "status": "waiting_for_review",
+  "inputs": ["<artifact@sha256>"],
+  "outputs": ["<artifact@sha256>"],
+  "productRevision": "<commit>",
+  "policyRevision": "<commit>",
+  "actor": "<role/identity>",
+  "idempotencyKey": "<sha256>",
+  "reason": "<decision or unresolved question>",
+  "nextPhase": "validate",
+  "startedAt": "<UTC timestamp>",
+  "endedAt": "<UTC timestamp>",
+  "usage": {
+    "contextTokens": 0,
+    "outputTokens": 0,
+    "llmCalls": 0,
+    "cacheHits": 0,
+    "cost": 0,
+    "currency": "USD"
+  }
+}

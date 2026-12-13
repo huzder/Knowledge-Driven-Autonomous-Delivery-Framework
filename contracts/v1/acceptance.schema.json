@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "compiler": {
+      "type": "string"
+    },
+    "projectId": {
+      "type": "string"
+    },
+    "changeId": {
+      "type": "string"
+    },
+    "ruleId": {
+      "type": "string"
+    },
+    "baseVersion": {
+      "type": "integer"
+    },
+    "targetVersion": {
+      "type": "integer"
+    },
+    "input": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "inputsSha256": {
+      "type": "string"
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          },
+          "expected": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "value",
+          "expected"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "compiler",
+    "projectId",
+    "changeId",
+    "ruleId",
+    "baseVersion",
+    "targetVersion",
+    "input",
+    "unit",
+    "inputsSha256",
+    "scenarios"
+  ],
+  "additionalProperties": false
+}

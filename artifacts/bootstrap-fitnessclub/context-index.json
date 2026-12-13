@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "sourceSha256": "d43aff1c88d839e6dcd3031a525c9eb04e1cb7adec769313ee8e19f6a63c8b8f",
+  "source": "ЗАДАНИЕ.md",
+  "basis": "Ручной отбор для проектирования контракта. Инженерные ограничения и правила сдачи рассматриваются отдельно. Зависимости перечислены явно.",
+  "common": ["domain", "contract", "http", "limit-and-time"],
+  "ranges": {
+    "domain": [30, 57],
+    "contract": [79, 84],
+    "http": [126, 159],
+    "idempotency": [161, 166],
+    "limit-and-time": [168, 175],
+    "pass-validity": [177, 179],
+    "enrollment-create": [183, 237],
+    "enrollment-update-seats": [241, 288],
+    "enrollment-cancel": [292, 338],
+    "enrollment-details": [342, 382],
+    "schedule": [386, 435],
+    "room-load": [439, 485],
+    "waitlist-join": [489, 540],
+    "waitlist-cancel": [544, 571],
+    "open-choices": [575, 590]
+  },
+  "features": {
+    "enrollment-create": ["idempotency", "pass-validity", "waitlist-join", "open-choices"],
+    "enrollment-update-seats": ["pass-validity", "enrollment-details", "open-choices"],
+    "enrollment-cancel": ["pass-validity", "enrollment-details", "waitlist-join", "waitlist-cancel", "open-choices"],
+    "enrollment-details": ["pass-validity"],
+    "schedule": [],
+    "room-load": [],
+    "waitlist-join": ["idempotency", "pass-validity", "enrollment-create", "enrollment-cancel", "waitlist-cancel", "open-choices"],
+    "waitlist-cancel": ["enrollment-cancel", "waitlist-join", "open-choices"]
+  }
+}

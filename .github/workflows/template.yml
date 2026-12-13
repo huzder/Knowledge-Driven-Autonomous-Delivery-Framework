@@ -1,0 +1,36 @@
+name: KDAF
+'on':
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  template:
+    name: Template and specifications
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@d4c94342e560b34958eacfc5d055d21461ed1c5d # v5.0.0
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build and test
+        run: |
+          dotnet restore Kdaf.slnx --locked-mode
+          dotnet build Kdaf.slnx --no-restore
+          dotnet test tests/Kdaf.Tests --no-build
+      - name: Check contracts, project and Git inventory
+        run: |
+          cli=(dotnet src/Kdaf.Cli/bin/Debug/net10.0/kdaf.dll)
+          "${cli[@]}" schemas "$RUNNER_TEMP/contracts"
+          diff -ru contracts/v1 "$RUNNER_TEMP/contracts"
+          "${cli[@]}" check project
+          "${cli[@]}" inventory . examples/checkout > "$RUNNER_TEMP/inventory.json"
+      - name: Reject old behavior and accept new behavior
+        run: bash scripts/demo.sh

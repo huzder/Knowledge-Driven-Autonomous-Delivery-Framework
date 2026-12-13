@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+**/TestResults/
+.idea/
+.vs/
+.DS_Store
+*.user
+*.env
+.env.*
+*.pem
+*.key
+/.kdaf/
+/artifacts/
