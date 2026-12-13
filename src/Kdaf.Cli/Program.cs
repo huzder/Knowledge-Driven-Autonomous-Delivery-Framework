@@ -28,6 +28,10 @@ try
             return Experiment.Run(experimentManifest, ".kdaf/run");
         case ["experiment", "run", var manifest, var output]:
             return Experiment.Run(manifest, output);
+        case ["bootstrap", var checkout, var revision, .. var rest]
+            when rest.Length <= 1 && (rest.Length == 1 || Directory.Exists(checkout)):
+            Console.OpenStandardOutput().Write(EncodeCatalog(FeatureCatalog.Import(checkout, revision, rest.FirstOrDefault() ?? "specifications/features")));
+            break;
         case ["bootstrap", var manifest, var output]:
             return Experiment.Run(manifest, output, "--bootstrap");
         case ["implement", var manifest, var output, var step]:
@@ -37,9 +41,6 @@ try
             break;
         case ["inventory", var checkout, .. var rest] when rest.Length <= 1:
             Console.OpenStandardOutput().Write(Encode(Inventory.Scan(checkout, rest.FirstOrDefault() ?? ".")));
-            break;
-        case ["bootstrap", var checkout, var revision, .. var rest] when rest.Length <= 1:
-            Console.OpenStandardOutput().Write(EncodeCatalog(FeatureCatalog.Import(checkout, revision, rest.FirstOrDefault() ?? "specifications/features")));
             break;
         case ["freeze", var root, var id]:
             Console.WriteLine(new Workspace(root).Freeze(id));
