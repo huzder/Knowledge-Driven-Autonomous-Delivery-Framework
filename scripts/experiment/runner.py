@@ -180,6 +180,8 @@ def generate(config, step, folder, state):
     if prior:
         last = folder / prior[-1]['directory']
         failures = [p.read_text()[-12000:] for p in sorted(last.glob('check-*.log'))]
+        if not failures and prior[-1].get('error'):
+            failures.append(prior[-1]['error'])
         prompt += '\nPrevious attempt failed. Fix these diagnostics and rerun checks.\n' + '\n'.join(failures)
     if len(prompt) > config['maxContextCharacters']:
         raise ValueError('Context budget exceeded including repair diagnostics')
@@ -208,7 +210,7 @@ def generate(config, step, folder, state):
             if not any(path == allowed or path.startswith(allowed.rstrip('/') + '/') for allowed in config['allowedPaths']):
                 raise ValueError(f'Change outside allowed paths: {path}')
         if not changed:
-            raise ValueError('Generator produced no changes')
+            raise RuntimeError('Generator produced no changes')
         receipt['changedFiles'] = sorted(changed)
         if git(app, 'diff', '--cached', '--name-only').strip():
             raise ValueError('Generator staged files outside controller')

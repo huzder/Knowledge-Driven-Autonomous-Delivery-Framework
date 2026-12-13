@@ -84,6 +84,25 @@ class ExperimentTests(unittest.TestCase):
         self.assertEqual(['failed', 'passed'], [a['status'] for a in state['attempts']])
         self.assertEqual(b'2', runner.git(self.output / 'application', 'rev-list', '--count', 'HEAD').strip())
 
+    def test_empty_generator_result_retries_with_diagnostic(self):
+        attempts = 0
+
+        def execute(argv, cwd, log, timeout, prompt=None):
+            nonlocal attempts
+            if argv[0] == 'codex':
+                attempts += 1
+                if attempts == 1:
+                    Path(log).write_text('')
+                    return 0
+                self.assertIn('Generator produced no changes', prompt)
+            return self.fake_execute(argv, cwd, log, timeout, prompt)
+
+        with patch.object(runner, 'execute', side_effect=execute):
+            runner.run(self.manifest, self.output)
+        state = runner.read(self.output / 'state.json')
+        self.assertEqual(['failed', 'passed'], [a['status'] for a in state['attempts']])
+        self.assertEqual(['ONE'], state['completed'])
+
     def test_requirement_edits_stop_before_verification(self):
         def execute(argv, cwd, log, timeout, prompt=None):
             self.fake_execute(argv, cwd, log, timeout, prompt)
