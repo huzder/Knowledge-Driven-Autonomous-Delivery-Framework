@@ -1,0 +1,19 @@
+{
+  "WebApi.Tests/AcceptanceTests/AcceptanceTest.cs": "3025da9d72955ebe860e66fb8819abf47d66b381ef435a74397b703e236d3946",
+  "WebApi.Tests/AcceptanceTests/BookingPolicyAcceptanceTests.cs": "b48f0412aeab1418f62a2ea8640f18f591827f893b0d32406b6f171b8de845f2",
+  "WebApi.Tests/AcceptanceTests/CommonHttpAcceptanceTests.cs": "174fa3b351e506427d0ac47eea8ae34b0e9a6b8c4324fd877de2fd45832e5246",
+  "WebApi.Tests/AcceptanceTests/EnrollmentCancelAcceptanceTests.cs": "ccd6c9545a6152d7e763fa0b8e83d1711477f05e7ce77a440d64031f5a5fc346",
+  "WebApi.Tests/AcceptanceTests/EnrollmentCreateAcceptanceTests.cs": "0f7ad8b12b1a8a2a8e415399eeb0afd6240ba958348d7af10b3b66b689960912",
+  "WebApi.Tests/AcceptanceTests/EnrollmentDetailsAcceptanceTests.cs": "93d95707c9e151414022b7e769389ac8e9a1321361c73e42562ae2a4c809fb5e",
+  "WebApi.Tests/AcceptanceTests/EnrollmentUpdateSeatsAcceptanceTests.cs": "49206c4a6e7bf0596ef8ea9a9859ddad10594f78f164a7cc61a57891aa345530",
+  "WebApi.Tests/AcceptanceTests/GeneratedRefundTests.cs": "a00142f68e97f6d3604408c72a6dfa68bae4273f47662ca3d859a8364f2068bd",
+  "WebApi.Tests/AcceptanceTests/QueueAndRefundTests.cs": "faafe3c223f2a8f5a11eacb495b28827a5c70c5d99bdf5fc5b2861fbcb95d3c2",
+  "WebApi.Tests/AcceptanceTests/RoomLoadAcceptanceTests.cs": "37d80c6128568b01301c5a926b6d02b4260328040b4da4f242e4a08718550851",
+  "WebApi.Tests/AcceptanceTests/ScheduleAcceptanceTests.cs": "4169ac8b7dcf7d64fc09196db490263f6661489ba442a624236790d3d0cb6530",
+  "WebApi.Tests/AcceptanceTests/WaitlistCancelAcceptanceTests.cs": "645ec926ce6bbaf63382250b81d68648703fc3d6f7cee94f3d2b9bdd78b34c70",
+  "WebApi.Tests/AcceptanceTests/WaitlistJoinAcceptanceTests.cs": "ec0b9af3f17c09fa86527353ae917bbed5130b84ed18c944ae2d74ad39126c83",
+  "WebApi.Tests/Infrastructure/ApiApplicationFactory.cs": "ea6db40b3260879fff136e03345906a7f1a63ed5c39d8bd3ac7775dc6baaa818",
+  "WebApi.Tests/Infrastructure/TestDatabase.cs": "b2a37747fce02d971cd9dae7a26c1547070b98c42a213ddd06948d59c4c22dfe",
+  "WebApi.Tests/Usings.cs": "a0076c5f2b69932437739a98f9353062fa38e1180dcbb97f779f6c1836120a6a",
+  "WebApi.Tests/WebApi.Tests.csproj": "51f8ce639e66cb9908b1028a28883672cfbe5e3371ec4c9728f4197bd272bf97"
+}
