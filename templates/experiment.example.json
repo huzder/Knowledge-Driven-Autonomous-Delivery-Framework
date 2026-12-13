@@ -13,7 +13,7 @@
   ],
   "model": {
     "provider": "openai",
-    "name": "gpt-6.2-sol"
+    "name": "gpt-6-luna"
   },
   "decisions": [
     {

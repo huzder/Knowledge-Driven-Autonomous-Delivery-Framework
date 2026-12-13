@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "default": {
-    "provider": "<provider-id>",
-    "model": "<model-id>"
+    "provider": "openai",
+    "model": "gpt-6-luna"
   },
   "phases": {
     "implement": {
-      "provider": "<coding-provider-id>",
-      "model": "<coding-model-id>"
+      "provider": "openai",
+      "model": "gpt-6-luna"
     }
   }
 }
