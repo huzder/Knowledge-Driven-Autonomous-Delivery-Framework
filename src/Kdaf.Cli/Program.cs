@@ -5,9 +5,9 @@ using static Kdaf.Cli.Documents;
 
 const string usage = """
     kdaf inventory <checkout> [scope]
-    kdaf experiment run <manifest.json> <output>
-    kdaf bootstrap <manifest.json> <output>
-    kdaf implement <manifest.json> <output> <step-id-or-title>
+    kdaf experiment run <manifest.json> [output]
+    kdaf bootstrap [<manifest.json> <output>]
+    kdaf implement [<manifest.json> <output>] <step-id-or-title-or-prompt-file>
     kdaf bootstrap <checkout> <commit-sha> [features-directory]
     kdaf freeze <workspace> <changeId>
     kdaf check <workspace>

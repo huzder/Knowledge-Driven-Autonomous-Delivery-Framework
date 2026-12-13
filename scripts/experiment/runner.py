@@ -95,7 +95,9 @@ def initialize(config, folder):
     subprocess.run(['git', 'init', '-b', 'codex/experiment', str(app)], check=True, capture_output=True)
     git(app, 'config', 'user.name', 'KDAF experiment')
     git(app, 'config', 'user.email', 'experiment@example.invalid')
-    git(app, 'add', '.')
+    git(app, 'add', '-f', '.')
+    if git(app, 'write-tree') != git(config['repository'], 'rev-parse', revision + '^{tree}'):
+        raise ValueError('Initial tree differs from source')
     git(app, 'commit', '-m', 'Experiment initial snapshot')
     (app / '.git/info/exclude').write_text('**/bin/\n**/obj/\n**/TestResults/\n')
     write(folder / 'knowledge.json', {'sources': knowledge, 'decisions': config.get('decisions', []), 'observations': []})
@@ -129,6 +131,37 @@ def usage(path):
     return totals or None
 
 
+def invoke(config, app, attempt, receipt, prompt):
+    model = config['model']
+    if model['provider'] == 'session':
+        print(f"Waiting for session response in {attempt}", flush=True)
+        expires = time.monotonic() + config['timeoutSeconds']
+        response = attempt / 'ready'
+        while not response.exists():
+            if time.monotonic() >= expires:
+                raise TimeoutError('Session did not respond')
+            time.sleep(0.5)
+        if response.read_text().strip() != receipt['contextSHA256']:
+            raise ValueError('Session response refers to another request')
+        receipt['usage'] = None
+        return
+    argv = ['codex', 'exec', '--ignore-user-config', '--ephemeral', '--json', '--sandbox', 'workspace-write',
+            '--model', model['name'], '-C', str(app), '-']
+    if model['provider'] == 'ollama':
+        argv[2:2] = ['--oss', '--local-provider', 'ollama']
+    elif model['provider'] != 'openai':
+        raise ValueError('Unsupported model provider')
+    log = attempt / 'agent.jsonl'
+    code = execute(argv, app, log, config['timeoutSeconds'], prompt)
+    receipt['usage'] = usage(log)
+    if code:
+        details = log.read_text()
+        if any(message in details for message in ('model is not supported', 'not supported when using Codex',
+                                                   'hit your usage limit', 'insufficient_quota')):
+            raise ValueError('Model or quota unavailable; see agent log')
+        raise RuntimeError(f'Generator returned {code}')
+
+
 def generate(config, step, folder, state):
     app = folder / 'application'
     if git(app, 'rev-parse', 'HEAD').decode().strip() != state['head']:
@@ -156,25 +189,15 @@ def generate(config, step, folder, state):
     write(attempt / 'context.json', inputs)
     (attempt / 'prompt.txt').write_text(prompt)
     model = config['model']
-    argv = ['codex', 'exec', '--ignore-user-config', '--ephemeral', '--json', '--sandbox', 'workspace-write',
-            '--model', model['name'], '-C', str(app), '-']
-    if model['provider'] == 'ollama':
-        argv[2:2] = ['--oss', '--local-provider', 'ollama']
-    elif model['provider'] != 'openai':
-        raise ValueError('Supported providers are openai and ollama')
     receipt = {'step': step['id'], 'before': state['head'], 'model': model, 'directory': attempt.name,
                'contextCharacters': len(prompt), 'contextSHA256': digest(prompt.encode()), 'status': 'running'}
     state['attempts'].append(receipt)
+    state['status'] = 'running'
     write(folder / 'state.json', state)
     started = time.monotonic()
     try:
-        code = execute(argv, app, attempt / 'agent.jsonl', config['timeoutSeconds'], prompt)
-        receipt['usage'] = usage(attempt / 'agent.jsonl')
-        if code:
-            details = (attempt / 'agent.jsonl').read_text()
-            if 'model is not supported' in details or 'not supported when using Codex' in details:
-                raise ValueError('Configured model unavailable; see agent log')
-            raise RuntimeError(f'Generator returned {code}')
+        invoke(config, app, attempt, receipt, prompt)
+        receipt['generationSeconds'] = round(time.monotonic() - started, 3)
         if git(app, 'rev-parse', 'HEAD').decode().strip() != state['head']:
             raise ValueError('Generator modified commit history')
         changed = set(git(app, 'diff', '--name-only', '-z', 'HEAD').decode().split('\0'))
@@ -189,11 +212,20 @@ def generate(config, step, folder, state):
         receipt['changedFiles'] = sorted(changed)
         if git(app, 'diff', '--cached', '--name-only').strip():
             raise ValueError('Generator staged files outside controller')
+        git(app, 'add', '--', *sorted(changed))
+        tree = git(app, 'write-tree').decode().strip()
+        receipt['tree'] = tree
+        receipt['checks'] = []
         for index, check in enumerate(step['checks']):
             argv = [part.replace('{application}', str(app)).replace('{evidence}', str(attempt)) for part in check]
-            if execute(argv, app, attempt / f'check-{index}.log', config['timeoutSeconds']):
+            code = execute(argv, app, attempt / f'check-{index}.log', config['timeoutSeconds'])
+            receipt['checks'].append(code)
+            if code:
                 raise RuntimeError(f'Check {index} failed, see {attempt}')
-        git(app, 'add', '--', *sorted(changed))
+        if (git(app, 'write-tree').decode().strip() != tree or git(app, 'diff', '--name-only') or
+                git(app, 'ls-files', '--others', '--exclude-standard') or
+                git(app, 'rev-parse', 'HEAD').decode().strip() != state['head']):
+            raise ValueError('Application changed during verification')
         git(app, 'diff', '--cached', '--check')
         git(app, 'commit', '-m', f"{step['id']} {step['title']}")
         receipt['after'] = git(app, 'rev-parse', 'HEAD').decode().strip()
@@ -203,7 +235,11 @@ def generate(config, step, folder, state):
                                           'status': 'verified-experiment', 'title': step['title']})
         write(folder / 'knowledge.json', knowledge)
         receipt['status'] = 'passed'
+        state['status'] = 'complete' if len(state['completed']) == len(config['steps']) else 'ready'
     except BaseException as error:
+        if 'tree' in receipt and git(app, 'rev-parse', 'HEAD').decode().strip() == state['head']:
+            git(app, 'restore', '--staged', '--', '.')
+        state['status'] = 'failed'
         receipt['status'] = 'failed'
         receipt['error'] = str(error)
         raise

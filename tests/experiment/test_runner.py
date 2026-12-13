@@ -107,6 +107,35 @@ class ExperimentTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Manifest changed'):
             runner.run(self.manifest, self.output, only='request.md')
 
+    def test_session_response_must_match_request(self):
+        self.config['model'] = {'provider': 'session', 'name': 'test-host'}
+        runner.write(self.manifest, self.config)
+        with patch.object(runner.time, 'sleep', side_effect=lambda _: (
+                self.output / 'attempt-001/ready').write_text('different request')):
+            with self.assertRaisesRegex(ValueError, 'another request'):
+                runner.run(self.manifest, self.output)
+        self.assertEqual([], runner.read(self.output / 'state.json')['completed'])
+
+    def test_quota_failure_does_not_repeat_provider_call(self):
+        def exhausted(argv, cwd, log, timeout, prompt):
+            log.write_text('hit your usage limit')
+            return 1
+        with patch.object(runner, 'execute', side_effect=exhausted) as calls:
+            with self.assertRaisesRegex(ValueError, 'quota unavailable'):
+                runner.run(self.manifest, self.output)
+        self.assertEqual(1, calls.call_count)
+
+    def test_check_cannot_change_the_proposed_tree(self):
+        def mutate(argv, cwd, log, timeout, prompt=None):
+            self.fake_execute(argv, cwd, log, timeout, prompt)
+            if argv[0] == 'verifier':
+                (cwd / 'src/answer.txt').write_text('unverified replacement')
+            return 0
+        with patch.object(runner, 'execute', side_effect=mutate):
+            with self.assertRaisesRegex(ValueError, 'during verification'):
+                runner.run(self.manifest, self.output)
+        self.assertEqual([], runner.read(self.output / 'state.json')['completed'])
+
     def test_manifest_drift_and_context_overflow_prevent_generation(self):
         runner.run(self.manifest, self.output, bootstrap=True)
         self.config['maxContextCharacters'] = 1
