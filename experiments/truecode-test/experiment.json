@@ -18,8 +18,8 @@
     "NOTES.md"
   ],
   "model": {
-    "provider": "session",
-    "name": "codex-chat"
+    "provider": "openai",
+    "name": "gpt-6-luna"
   },
   "decisions": [
     {

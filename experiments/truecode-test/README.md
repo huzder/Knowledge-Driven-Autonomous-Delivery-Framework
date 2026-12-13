@@ -56,7 +56,7 @@ dotnet "$cli" bootstrap
 dotnet "$cli" experiment run kdaf.experiment.json
 ```
 
-По умолчанию нужен исполнитель сессии по [протоколу контроллера](https://github.com/huzder/Knowledge-Driven-Autonomous-Delivery-Framework/blob/0f8f7c9009a51356679eab7e416d51b8c5d2b004/docs/experiments.md). Для автоматического режима при создании нового каталога передайте `prepare.py` параметры `--provider openai --model ИМЯ` или `--provider ollama --model ИМЯ`. Проверьте права на передачу кода и доступность модели. Переносимый скрипт проверки использует закреплённые входы из Git и дополнительно сверяет хеши тестов.
+Для новых прогонов по умолчанию используется OpenAI `gpt-6-luna`. Сохранённые метрики выше относятся к исходному прогону. Для режима `--provider session` нужен исполнитель сессии по [протоколу контроллера](https://github.com/huzder/Knowledge-Driven-Autonomous-Delivery-Framework/blob/0f8f7c9009a51356679eab7e416d51b8c5d2b004/docs/experiments.md). Для явного выбора другой модели при создании нового каталога передайте `prepare.py` параметры `--provider openai --model ИМЯ` или `--provider ollama --model ИМЯ`. Проверьте права на передачу кода и доступность модели. Переносимый скрипт проверки использует закреплённые входы из Git и дополнительно сверяет хеши тестов.
 
 Для отдельной проверки уже опубликованного результата из каталога `$BENCH` выполните следующие команды.
 

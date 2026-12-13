@@ -8,14 +8,14 @@ HERE = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('repository', type=Path)
 parser.add_argument('output', type=Path)
-parser.add_argument('--provider', choices=['session', 'openai', 'ollama'], default='session')
+parser.add_argument('--provider', choices=['session', 'openai', 'ollama'], default='openai')
 parser.add_argument('--model', default=None)
 args = parser.parse_args()
-if args.provider != 'session' and not args.model:
-    parser.error('Supply --model for automatic execution')
+if args.provider == 'ollama' and not args.model:
+    parser.error('Supply --model for Ollama')
 config = json.loads((HERE / 'experiment.json').read_text())
 config['repository'] = str(args.repository.resolve(strict=True))
-config['model'] = {'provider': args.provider, 'name': args.model or 'codex-chat'}
+config['model'] = {'provider': args.provider, 'name': args.model or ('gpt-6-luna' if args.provider == 'openai' else 'codex-chat')}
 args.output.mkdir(parents=True, exist_ok=False)
 for step in config['steps']:
     shutil.copyfile(HERE / step['promptFile'], args.output / step['promptFile'])
