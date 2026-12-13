@@ -1,0 +1,46 @@
+{
+  "repository": "/absolute/path/to/project",
+  "initialRevision": "0000000000000000000000000000000000000000",
+  "sources": [
+    "requirements.md"
+  ],
+  "sharedSections": [
+    "## Common requirements"
+  ],
+  "allowedPaths": [
+    "src",
+    "tests"
+  ],
+  "model": {
+    "provider": "openai",
+    "name": "gpt-6.2-sol"
+  },
+  "decisions": [
+    {
+      "id": "architecture",
+      "status": "experiment-policy",
+      "text": "Use the architecture approved for this experiment."
+    }
+  ],
+  "timeoutSeconds": 1200,
+  "maxContextCharacters": 40000,
+  "maxAttemptsPerStep": 3,
+  "steps": [
+    {
+      "id": "FEATURE-01",
+      "title": "Example feature",
+      "prompt": "Implement the feature and its tests.",
+      "sections": [
+        "## Example feature"
+      ],
+      "checks": [
+        [
+          "python3",
+          "/absolute/path/to/trusted/verify.py",
+          "{application}",
+          "{evidence}"
+        ]
+      ]
+    }
+  ]
+}

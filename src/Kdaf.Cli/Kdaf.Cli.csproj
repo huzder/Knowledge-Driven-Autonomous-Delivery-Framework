@@ -4,6 +4,7 @@
     <AssemblyName>kdaf</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
+    <Content Include="../../scripts/experiment/runner.py" Link="experiment/runner.py" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../Kdaf.Core/Kdaf.Core.csproj" />
   </ItemGroup>
 </Project>

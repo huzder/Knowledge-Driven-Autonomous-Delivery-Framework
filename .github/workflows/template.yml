@@ -25,6 +25,7 @@ jobs:
           dotnet restore Kdaf.slnx --locked-mode
           dotnet build Kdaf.slnx --no-restore
           dotnet test tests/Kdaf.Tests --no-build
+          python3 -m unittest discover -s tests/experiment -v
       - name: Check contracts, project and Git inventory
         run: |
           cli=(dotnet src/Kdaf.Cli/bin/Debug/net10.0/kdaf.dll)

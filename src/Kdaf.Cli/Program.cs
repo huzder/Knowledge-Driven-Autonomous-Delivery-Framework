@@ -5,6 +5,9 @@ using static Kdaf.Cli.Documents;
 
 const string usage = """
     kdaf inventory <checkout> [scope]
+    kdaf experiment run <manifest.json> <output>
+    kdaf bootstrap <manifest.json> <output>
+    kdaf implement <manifest.json> <output> <step-id-or-title>
     kdaf bootstrap <checkout> <commit-sha> [features-directory]
     kdaf freeze <workspace> <changeId>
     kdaf check <workspace>
@@ -17,6 +20,12 @@ try
 {
     switch (args)
     {
+        case ["experiment", "run", var manifest, var output]:
+            return Experiment.Run(manifest, output);
+        case ["bootstrap", var manifest, var output]:
+            return Experiment.Run(manifest, output, "--bootstrap");
+        case ["implement", var manifest, var output, var step]:
+            return Experiment.Run(manifest, output, "--step", step);
         case ["--help"] or ["-h"]:
             Console.WriteLine(usage);
             break;

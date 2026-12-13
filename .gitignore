@@ -11,3 +11,4 @@
 *.key
 /.kdaf/
 /artifacts/
+**/__pycache__/
