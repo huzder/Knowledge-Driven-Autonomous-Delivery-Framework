@@ -5,6 +5,7 @@ using static Kdaf.Cli.Documents;
 
 const string usage = """
     kdaf inventory <checkout> [scope]
+    kdaf bootstrap <checkout> <commit-sha> [features-directory]
     kdaf freeze <workspace> <changeId>
     kdaf check <workspace>
     kdaf inputs <acceptance.json> <sha256>
@@ -21,6 +22,9 @@ try
             break;
         case ["inventory", var checkout, .. var rest] when rest.Length <= 1:
             Console.OpenStandardOutput().Write(Encode(Inventory.Scan(checkout, rest.FirstOrDefault() ?? ".")));
+            break;
+        case ["bootstrap", var checkout, var revision, .. var rest] when rest.Length <= 1:
+            Console.OpenStandardOutput().Write(EncodeCatalog(FeatureCatalog.Import(checkout, revision, rest.FirstOrDefault() ?? "specifications/features")));
             break;
         case ["freeze", var root, var id]:
             Console.WriteLine(new Workspace(root).Freeze(id));

@@ -24,6 +24,16 @@ public static class Documents
     public static byte[] Encode<T>(T value) =>
         Encoding.UTF8.GetBytes(JsonSerializer.Serialize(value, Options) + "\n");
 
+    // Keep Russian source excerpts readable in the reviewable bootstrap catalog.
+    private static readonly JsonSerializerOptions CatalogOptions = new(Options)
+    {
+        Encoder = System.Text.Encodings.Web.JavaScriptEncoder.Create(
+            System.Text.Unicode.UnicodeRanges.BasicLatin, System.Text.Unicode.UnicodeRanges.Cyrillic)
+    };
+
+    public static byte[] EncodeCatalog(FeatureCatalog.Catalog value) =>
+        Encoding.UTF8.GetBytes(JsonSerializer.Serialize(value, CatalogOptions) + "\n");
+
     public static T Decode<T>(byte[] data) =>
         JsonSerializer.Deserialize<T>(data, Options) ?? throw new InvalidDataException("Пустой JSON.");
 

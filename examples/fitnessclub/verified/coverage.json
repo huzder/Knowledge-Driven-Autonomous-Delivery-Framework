@@ -1,0 +1,1169 @@
+{
+  "applicationRevision": "b8fdb5d5091e6dbafe2ed91f86476b594fb3f1c7",
+  "specificationRevision": "b8fdb5d5091e6dbafe2ed91f86476b594fb3f1c7",
+  "missingTests": [],
+  "unexpectedTests": [],
+  "repeatedTests": [],
+  "outcomes": {
+    "Passed": 226
+  },
+  "missing": [],
+  "cases": {
+    "ECA-01": [
+      {
+        "name": "ECA_01_EarlyCancellationPreservesTheOtherBookingAndTheCard",
+        "outcome": "Passed"
+      }
+    ],
+    "ECA-02": [
+      {
+        "name": "RefundRulesPreserveThePassValidity (\"ECA-02\",7200,False,30,4,2)",
+        "outcome": "Passed"
+      }
+    ],
+    "ECA-03": [
+      {
+        "name": "RefundRulesPreserveThePassValidity (\"ECA-03\",7199,False,30,4,0)",
+        "outcome": "Passed"
+      }
+    ],
+    "ECA-04": [
+      {
+        "name": "ECA_04_StartedClassRejectsCancellation (-1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "ECA_04_StartedClassRejectsCancellation (0)",
+        "outcome": "Passed"
+      }
+    ],
+    "ECA-05": [
+      {
+        "name": "RefundRulesPreserveThePassValidity (\"ECA-05\",-3600,True,30,4,2)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RefundRulesPreserveThePassValidity (\"ECA-05\",3600,True,30,4,2)",
+        "outcome": "Passed"
+      }
+    ],
+    "ECA-06": [
+      {
+        "name": "RefundRulesPreserveThePassValidity (\"ECA-06\",10800,False,-1,0,2)",
+        "outcome": "Passed"
+      }
+    ],
+    "ECA-07": [
+      {
+        "name": "RepeatingCancellationReplaysTheRefund (\"ECA-07\",3,2,True)",
+        "outcome": "Passed"
+      }
+    ],
+    "ECA-08": [
+      {
+        "name": "RepeatingCancellationReplaysTheRefund (\"ECA-08\",1,0,False)",
+        "outcome": "Passed"
+      }
+    ],
+    "ECA-09": [
+      {
+        "name": "ECA_09_MissingOrForeignBooking",
+        "outcome": "Passed"
+      }
+    ],
+    "ECA-10": [
+      {
+        "name": "ECA_10_InvalidId",
+        "outcome": "Passed"
+      }
+    ],
+    "ECA-11": [
+      {
+        "name": "CancellationDistributesSeatsOnlyOnce (\"ECA-11\",1,1,1,False,False)",
+        "outcome": "Passed"
+      }
+    ],
+    "ECA-11a": [
+      {
+        "name": "ECA_11a_OversizedPartyStaysFirstWhenTheNextPartyFits",
+        "outcome": "Passed"
+      }
+    ],
+    "ECA-12": [
+      {
+        "name": "CancellationDistributesSeatsOnlyOnce (\"ECA-12\",3,3,2,False,False)",
+        "outcome": "Passed"
+      }
+    ],
+    "ECA-13": [
+      {
+        "name": "CancellationDistributesSeatsOnlyOnce (\"ECA-13\",1,1,1,True,False)",
+        "outcome": "Passed"
+      }
+    ],
+    "ECA-14": [
+      {
+        "name": "CancellationDistributesSeatsOnlyOnce (\"ECA-14\",1,3,1,False,True)",
+        "outcome": "Passed"
+      }
+    ],
+    "ECR-01": [
+      {
+        "name": "ECR_01_OneSeat",
+        "outcome": "Passed"
+      }
+    ],
+    "ECR-02": [
+      {
+        "name": "ECR_02_GuestsUseExactlyTheAvailableSeatsAndVisits",
+        "outcome": "Passed"
+      }
+    ],
+    "ECR-03": [
+      {
+        "name": "ECR_03_SameUserCanCreateAnotherBooking",
+        "outcome": "Passed"
+      }
+    ],
+    "ECR-04": [
+      {
+        "name": "CreateRejectsWithoutWrites (\"ECR-04\",2,4,0,180,False,3,\"capacity-exceeded\")",
+        "outcome": "Passed"
+      }
+    ],
+    "ECR-05": [
+      {
+        "name": "CreateRejectsWithoutWrites (\"ECR-05\",5,2,0,180,False,3,\"pass-exhausted\")",
+        "outcome": "Passed"
+      }
+    ],
+    "ECR-06": [
+      {
+        "name": "ECR_06_PassIsValidOnTheLastUtcDay",
+        "outcome": "Passed"
+      }
+    ],
+    "ECR-07": [
+      {
+        "name": "CreateRejectsWithoutWrites (\"ECR-07\",5,4,-1,180,False,1,\"pass-expired\")",
+        "outcome": "Passed"
+      }
+    ],
+    "ECR-08": [
+      {
+        "name": "CreateRejectsWithoutWrites (\"ECR-08\",5,4,0,0,False,1,\"class-started\")",
+        "outcome": "Passed"
+      }
+    ],
+    "ECR-09": [
+      {
+        "name": "CreateRejectsWithoutWrites (\"ECR-09\",5,4,0,180,True,1,\"class-cancelled\")",
+        "outcome": "Passed"
+      }
+    ],
+    "ECR-10": [
+      {
+        "name": "ECR_10_MissingClass",
+        "outcome": "Passed"
+      }
+    ],
+    "ECR-11": [
+      {
+        "name": "ECR_11_RequiredFieldsAndTypes (\"{\"classId\":\"abc\",\"seats\":1}\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "ECR_11_RequiredFieldsAndTypes (\"{\"classId\":CLASS,\"seats\":-1}\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "ECR_11_RequiredFieldsAndTypes (\"{\"classId\":CLASS,\"seats\":0}\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "ECR_11_RequiredFieldsAndTypes (\"{\"classId\":CLASS,\"seats\":1.5}\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "ECR_11_RequiredFieldsAndTypes (\"{\"classId\":CLASS,\"seats\":2147483648}\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "ECR_11_RequiredFieldsAndTypes (\"{\"classId\":CLASS}\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "ECR_11_RequiredFieldsAndTypes (\"{\"seats\":1}\")",
+        "outcome": "Passed"
+      }
+    ],
+    "ECR-12": [
+      {
+        "name": "ECR_12_KeyIsRequired (\"  \")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "ECR_12_KeyIsRequired (\"\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "ECR_12_KeyIsRequired (null)",
+        "outcome": "Passed"
+      }
+    ],
+    "ECR-13": [
+      {
+        "name": "ECR_13_LongKeysWithTheSamePrefixAreDistinct",
+        "outcome": "Passed"
+      }
+    ],
+    "ECR-14": [
+      {
+        "name": "ReplayReturnsTheOriginalBooking (\"ECR-14\",False)",
+        "outcome": "Passed"
+      }
+    ],
+    "ECR-15": [
+      {
+        "name": "ReplayReturnsTheOriginalBooking (\"ECR-15\",True)",
+        "outcome": "Passed"
+      }
+    ],
+    "ECR-16": [
+      {
+        "name": "ECR_16_TwoCustomersCompeteForTheLastSeat",
+        "outcome": "Passed"
+      }
+    ],
+    "ECR-17": [
+      {
+        "name": "ECR_17_TwoClassesCompeteForTheLastVisit",
+        "outcome": "Passed"
+      }
+    ],
+    "EDE-01": [
+      {
+        "name": "CardReturnsPersistedBookingClassRoomAndPass (\"EDE-01\",\"active\",2,False,180,7,30)",
+        "outcome": "Passed"
+      }
+    ],
+    "EDE-02": [
+      {
+        "name": "CardReturnsPersistedBookingClassRoomAndPass (\"EDE-02\",\"cancelled\",3,False,180,7,30)",
+        "outcome": "Passed"
+      }
+    ],
+    "EDE-03": [
+      {
+        "name": "CardReturnsPersistedBookingClassRoomAndPass (\"EDE-03\",\"active\",2,True,180,7,30)",
+        "outcome": "Passed"
+      }
+    ],
+    "EDE-04": [
+      {
+        "name": "CardReturnsPersistedBookingClassRoomAndPass (\"EDE-04\",\"active\",2,False,-180,0,-1)",
+        "outcome": "Passed"
+      }
+    ],
+    "EDE-05": [
+      {
+        "name": "EDE_05_MissingBookingExposesNoCard",
+        "outcome": "Passed"
+      }
+    ],
+    "EDE-06": [
+      {
+        "name": "EDE_06_ForeignCardIsHiddenAfterOwnerReadsIt (\"admin\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "EDE_06_ForeignCardIsHiddenAfterOwnerReadsIt (\"user\")",
+        "outcome": "Passed"
+      }
+    ],
+    "EDE-07": [
+      {
+        "name": "EDE_07_NonNumericId",
+        "outcome": "Passed"
+      }
+    ],
+    "EDE-08": [
+      {
+        "name": "CardImmediatelyReflectsItsOwnMutation (\"EDE-08\",False,3,6,\"active\")",
+        "outcome": "Passed"
+      }
+    ],
+    "EDE-09": [
+      {
+        "name": "CardImmediatelyReflectsItsOwnMutation (\"EDE-09\",True,2,9,\"cancelled\")",
+        "outcome": "Passed"
+      }
+    ],
+    "EDE-10": [
+      {
+        "name": "CardImmediatelyReflectsMutationsToTheSharedPass (\"EDE-10\",\"create\",5)",
+        "outcome": "Passed"
+      }
+    ],
+    "EDE-11": [
+      {
+        "name": "CardImmediatelyReflectsMutationsToTheSharedPass (\"EDE-11\",\"cancel\",9)",
+        "outcome": "Passed"
+      }
+    ],
+    "EDE-12": [
+      {
+        "name": "CardImmediatelyReflectsMutationsToTheSharedPass (\"EDE-12\",\"promote\",6)",
+        "outcome": "Passed"
+      }
+    ],
+    "EDE-13": [
+      {
+        "name": "CardImmediatelyReflectsMutationsToTheSharedPass (\"EDE-13\",\"resize\",6)",
+        "outcome": "Passed"
+      }
+    ],
+    "EUS-01": [
+      {
+        "name": "EUS_01_IncreaseReturnsTheCurrentFullCard",
+        "outcome": "Passed"
+      }
+    ],
+    "EUS-02": [
+      {
+        "name": "ReducingSeatsRefundsTheDifference (\"EUS-02\",3,4,30,6)",
+        "outcome": "Passed"
+      }
+    ],
+    "EUS-03": [
+      {
+        "name": "ReducingSeatsRefundsTheDifference (\"EUS-03\",2,0,-1,1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "ReducingSeatsRefundsTheDifference (\"EUS-03\",2,0,30,1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "ReducingSeatsRefundsTheDifference (\"EUS-03\",2,4,-1,5)",
+        "outcome": "Passed"
+      }
+    ],
+    "EUS-04": [
+      {
+        "name": "EUS_04_SameSeatsWithExpiredEmptyPassReturnsUnchangedCard",
+        "outcome": "Passed"
+      }
+    ],
+    "EUS-05": [
+      {
+        "name": "InvalidResizeLeavesTheBookingAndPassUnchanged (\"EUS-05\",3,2,30,180,False,\"active\",4,\"capacity-exceeded\")",
+        "outcome": "Passed"
+      }
+    ],
+    "EUS-06": [
+      {
+        "name": "InvalidResizeLeavesTheBookingAndPassUnchanged (\"EUS-06\",4,1,30,180,False,\"active\",4,\"pass-exhausted\")",
+        "outcome": "Passed"
+      }
+    ],
+    "EUS-07": [
+      {
+        "name": "EUS_07_IncreaseOnTheLastUtcDayOfThePass",
+        "outcome": "Passed"
+      }
+    ],
+    "EUS-08": [
+      {
+        "name": "InvalidResizeLeavesTheBookingAndPassUnchanged (\"EUS-08\",4,4,-1,180,False,\"active\",3,\"pass-expired\")",
+        "outcome": "Passed"
+      }
+    ],
+    "EUS-09": [
+      {
+        "name": "InvalidResizeLeavesTheBookingAndPassUnchanged (\"EUS-09\",4,4,30,0,False,\"active\",1,\"class-started\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "InvalidResizeLeavesTheBookingAndPassUnchanged (\"EUS-09\",4,4,30,0,False,\"active\",2,\"class-started\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "InvalidResizeLeavesTheBookingAndPassUnchanged (\"EUS-09\",4,4,30,0,False,\"active\",3,\"class-started\")",
+        "outcome": "Passed"
+      }
+    ],
+    "EUS-10": [
+      {
+        "name": "InvalidResizeLeavesTheBookingAndPassUnchanged (\"EUS-10\",4,4,30,180,True,\"active\",1,\"class-cancelled\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "InvalidResizeLeavesTheBookingAndPassUnchanged (\"EUS-10\",4,4,30,180,True,\"active\",2,\"class-cancelled\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "InvalidResizeLeavesTheBookingAndPassUnchanged (\"EUS-10\",4,4,30,180,True,\"active\",3,\"class-cancelled\")",
+        "outcome": "Passed"
+      }
+    ],
+    "EUS-11": [
+      {
+        "name": "InvalidResizeLeavesTheBookingAndPassUnchanged (\"EUS-11\",4,4,30,180,False,\"cancelled\",1,\"enrollment-cancelled\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "InvalidResizeLeavesTheBookingAndPassUnchanged (\"EUS-11\",4,4,30,180,False,\"cancelled\",2,\"enrollment-cancelled\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "InvalidResizeLeavesTheBookingAndPassUnchanged (\"EUS-11\",4,4,30,180,False,\"cancelled\",3,\"enrollment-cancelled\")",
+        "outcome": "Passed"
+      }
+    ],
+    "EUS-12": [
+      {
+        "name": "EUS_12_MissingAndForeignBookingsReturnNotFound",
+        "outcome": "Passed"
+      }
+    ],
+    "EUS-13": [
+      {
+        "name": "EUS_13_InvalidSeatsOrRouteId (\"{\"seats\":-1}\",False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "EUS_13_InvalidSeatsOrRouteId (\"{\"seats\":0}\",False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "EUS_13_InvalidSeatsOrRouteId (\"{\"seats\":1.5}\",False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "EUS_13_InvalidSeatsOrRouteId (\"{\"seats\":2147483648}\",False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "EUS_13_InvalidSeatsOrRouteId (\"{\"seats\":2}\",True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "EUS_13_InvalidSeatsOrRouteId (\"{}\",False)",
+        "outcome": "Passed"
+      }
+    ],
+    "EUS-14": [
+      {
+        "name": "EUS_14_RepeatingIncreaseDoesNotDebitAgain",
+        "outcome": "Passed"
+      }
+    ],
+    "EUS-15": [
+      {
+        "name": "EUS_15_ConcurrentIncreasesCompeteForTheLastSeat",
+        "outcome": "Passed"
+      }
+    ],
+    "GEN-01": [
+      {
+        "name": "GEN_01_AllEightRoutesRejectMissingJwtWithoutWriting",
+        "outcome": "Passed"
+      }
+    ],
+    "GEN-02": [
+      {
+        "name": "GEN_02_AllEightRoutesRejectExpiredAndWronglySignedJwtWithoutWriting",
+        "outcome": "Passed"
+      }
+    ],
+    "GEN-03": [
+      {
+        "name": "GEN_03_JwtOwnerGetsTheBookingDebitAndMySeats",
+        "outcome": "Passed"
+      }
+    ],
+    "GEN-04": [
+      {
+        "name": "GEN_04_UnknownJsonFieldIsIgnoredAndNotEchoed (Create,201)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "GEN_04_UnknownJsonFieldIsIgnoredAndNotEchoed (Join,201)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "GEN_04_UnknownJsonFieldIsIgnoredAndNotEchoed (Resize,200)",
+        "outcome": "Passed"
+      }
+    ],
+    "GEN-05": [
+      {
+        "name": "GEN_05_MissingAndMalformedBodyDoNotWrite (Create)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "GEN_05_MissingAndMalformedBodyDoNotWrite (Join)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "GEN_05_MissingAndMalformedBodyDoNotWrite (Resize)",
+        "outcome": "Passed"
+      }
+    ],
+    "GEN-06": [
+      {
+        "name": "GEN_06_SuccessResponsesHaveClosedContracts (Analytics)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "GEN_06_SuccessResponsesHaveClosedContracts (Cancel)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "GEN_06_SuccessResponsesHaveClosedContracts (Create)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "GEN_06_SuccessResponsesHaveClosedContracts (Details)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "GEN_06_SuccessResponsesHaveClosedContracts (Join)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "GEN_06_SuccessResponsesHaveClosedContracts (Resize)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "GEN_06_SuccessResponsesHaveClosedContracts (Schedule)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "GEN_06_SuccessResponsesHaveClosedContracts (Withdraw)",
+        "outcome": "Passed"
+      }
+    ],
+    "GEN-07": [
+      {
+        "name": "GEN_07_DomainConflictHasProblemDetailsAndLeavesStateUnchanged",
+        "outcome": "Passed"
+      }
+    ],
+    "GEN-08": [
+      {
+        "name": "GEN_08_TheSixtyFirstRequestIsLimitedOnEveryRoute (Analytics)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "GEN_08_TheSixtyFirstRequestIsLimitedOnEveryRoute (Cancel)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "GEN_08_TheSixtyFirstRequestIsLimitedOnEveryRoute (Create)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "GEN_08_TheSixtyFirstRequestIsLimitedOnEveryRoute (Details)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "GEN_08_TheSixtyFirstRequestIsLimitedOnEveryRoute (Join)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "GEN_08_TheSixtyFirstRequestIsLimitedOnEveryRoute (Resize)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "GEN_08_TheSixtyFirstRequestIsLimitedOnEveryRoute (Schedule)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "GEN_08_TheSixtyFirstRequestIsLimitedOnEveryRoute (Withdraw)",
+        "outcome": "Passed"
+      }
+    ],
+    "GEN-09": [
+      {
+        "name": "GEN_09_AnotherTokenSharesTheLimitButAnotherUserDoesNot",
+        "outcome": "Passed"
+      }
+    ],
+    "GEN-10": [
+      {
+        "name": "GEN_10_LimitRecoversAfterItsWindow",
+        "outcome": "Passed"
+      }
+    ],
+    "GEN-11": [
+      {
+        "name": "GEN_11_EachRouteConsumesOneRequestFromTheSharedLimit (Analytics)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "GEN_11_EachRouteConsumesOneRequestFromTheSharedLimit (Cancel)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "GEN_11_EachRouteConsumesOneRequestFromTheSharedLimit (Create)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "GEN_11_EachRouteConsumesOneRequestFromTheSharedLimit (Details)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "GEN_11_EachRouteConsumesOneRequestFromTheSharedLimit (Join)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "GEN_11_EachRouteConsumesOneRequestFromTheSharedLimit (Resize)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "GEN_11_EachRouteConsumesOneRequestFromTheSharedLimit (Schedule)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "GEN_11_EachRouteConsumesOneRequestFromTheSharedLimit (Withdraw)",
+        "outcome": "Passed"
+      }
+    ],
+    "RLD-01": [
+      {
+        "name": "RLD_01_SumsCapacityAndOnlyActiveSeatsPerRoomAndDay",
+        "outcome": "Passed"
+      }
+    ],
+    "RLD-02": [
+      {
+        "name": "RLD_02_SortsByDateThenRoomAndOmitsEmptyGroups",
+        "outcome": "Passed"
+      }
+    ],
+    "RLD-03": [
+      {
+        "name": "RLD_03_BothCalendarDatesAreInclusiveAndUseUtc",
+        "outcome": "Passed"
+      }
+    ],
+    "RLD-04": [
+      {
+        "name": "RLD_04_CancelledClassesDoNotContributeCapacityOrBookings",
+        "outcome": "Passed"
+      }
+    ],
+    "RLD-05": [
+      {
+        "name": "RLD_05_ClassWithoutActiveBookingsStillHasCapacity",
+        "outcome": "Passed"
+      }
+    ],
+    "RLD-06": [
+      {
+        "name": "RLD_06_KnownRoomFiltersTheGroups",
+        "outcome": "Passed"
+      }
+    ],
+    "RLD-07": [
+      {
+        "name": "RLD_07_UnknownRoomAndEmptyPeriodReturnEmptyItems",
+        "outcome": "Passed"
+      }
+    ],
+    "RLD-08": [
+      {
+        "name": "RLD_08_UserRoleCannotReadAnalytics",
+        "outcome": "Passed"
+      }
+    ],
+    "RLD-09": [
+      {
+        "name": "InvalidDatesAndRoomId (\"RLD-09\",\"from=2090-01-01\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "InvalidDatesAndRoomId (\"RLD-09\",\"from=2090-01-02&to=2090-01-01\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "InvalidDatesAndRoomId (\"RLD-09\",\"to=2090-01-02\")",
+        "outcome": "Passed"
+      }
+    ],
+    "RLD-10": [
+      {
+        "name": "InvalidDatesAndRoomId (\"RLD-10\",\"from=2090-01-01&to=2090-01-01&roomId=abc\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "InvalidDatesAndRoomId (\"RLD-10\",\"from=2090-01-01&to=2090-01-01T00:00:00\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "InvalidDatesAndRoomId (\"RLD-10\",\"from=2090-01-01T00:00:00Z&to=2090-01-01\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "InvalidDatesAndRoomId (\"RLD-10\",\"from=2090-02-30&to=2090-03-01\")",
+        "outcome": "Passed"
+      }
+    ],
+    "RLD-11": [
+      {
+        "name": "RLD_11_LoadImmediatelyReflectsBookingAndCancellation",
+        "outcome": "Passed"
+      }
+    ],
+    "SCH-01": [
+      {
+        "name": "SCH_01_ExactContractAndChronologicalOrder",
+        "outcome": "Passed"
+      }
+    ],
+    "SCH-02": [
+      {
+        "name": "SCH_02_RangeIncludesStartAndExcludesEnd",
+        "outcome": "Passed"
+      }
+    ],
+    "SCH-03": [
+      {
+        "name": "SCH_03_OffsetsAndOffsetlessUtcResolveToTheSameInterval",
+        "outcome": "Passed"
+      }
+    ],
+    "SCH-04": [
+      {
+        "name": "FilterSelectsOnlyRequestedRoom (\"SCH-04\",True)",
+        "outcome": "Passed"
+      }
+    ],
+    "SCH-05": [
+      {
+        "name": "FilterSelectsOnlyRequestedRoom (\"SCH-05\",False)",
+        "outcome": "Passed"
+      }
+    ],
+    "SCH-06": [
+      {
+        "name": "SCH_06_EmptyPeriodOrOnlyCancelledClasses (False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "SCH_06_EmptyPeriodOrOnlyCancelledClasses (True)",
+        "outcome": "Passed"
+      }
+    ],
+    "SCH-07": [
+      {
+        "name": "SCH_07_CountsOnlyActiveSeatsAndSeparatesEachUsersSeats",
+        "outcome": "Passed"
+      }
+    ],
+    "SCH-08": [
+      {
+        "name": "FullAndHistoricallyOverbookedClassesRemainVisible (\"SCH-08\",5)",
+        "outcome": "Passed"
+      }
+    ],
+    "SCH-09": [
+      {
+        "name": "FullAndHistoricallyOverbookedClassesRemainVisible (\"SCH-09\",6)",
+        "outcome": "Passed"
+      }
+    ],
+    "SCH-10": [
+      {
+        "name": "SCH_10_DefaultPageSizeAndLastPage",
+        "outcome": "Passed"
+      }
+    ],
+    "SCH-11": [
+      {
+        "name": "SCH_11_IdenticalStartsDoNotSkipOrRepeatClassesAtPageBoundaries",
+        "outcome": "Passed"
+      }
+    ],
+    "SCH-12": [
+      {
+        "name": "SCH_12_AllOneHundredClassesFitOnTheLargestPage",
+        "outcome": "Passed"
+      }
+    ],
+    "SCH-13": [
+      {
+        "name": "SCH_13_InvalidDateBounds (\"from=2090-01-02T09:00:00Z\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "SCH_13_InvalidDateBounds (\"from=2090-01-02T09:00:00Z&to=2090-01-02T12:00:00%2B03:00\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "SCH_13_InvalidDateBounds (\"from=2090-01-02T09:00:00Z&to=not-a-date\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "SCH_13_InvalidDateBounds (\"from=2090-01-02T10:00:00Z&to=2090-01-02T09:00:00Z\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "SCH_13_InvalidDateBounds (\"from=not-a-date&to=2090-01-02T10:00:00Z\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "SCH_13_InvalidDateBounds (\"to=2090-01-02T10:00:00Z\")",
+        "outcome": "Passed"
+      }
+    ],
+    "SCH-14": [
+      {
+        "name": "InvalidFilterLimitOrCursor (\"SCH-14\",\"&limit=0\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "InvalidFilterLimitOrCursor (\"SCH-14\",\"&limit=101\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "InvalidFilterLimitOrCursor (\"SCH-14\",\"&limit=abc\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "InvalidFilterLimitOrCursor (\"SCH-14\",\"&roomId=abc\")",
+        "outcome": "Passed"
+      }
+    ],
+    "SCH-15": [
+      {
+        "name": "InvalidFilterLimitOrCursor (\"SCH-15\",\"&continuationToken=%21invalid%21\")",
+        "outcome": "Passed"
+      }
+    ],
+    "WCA-01": [
+      {
+        "name": "WCA_01_WithdrawChangesOnlyTheQueue",
+        "outcome": "Passed"
+      }
+    ],
+    "WCA-02": [
+      {
+        "name": "WCA_02_RemovingTheMiddleEntryPreservesOrderAndTheOtherClass",
+        "outcome": "Passed"
+      }
+    ],
+    "WCA-03": [
+      {
+        "name": "WCA_03_WithdrawnEntryCannotClaimASeatFreedLater",
+        "outcome": "Passed"
+      }
+    ],
+    "WCA-04": [
+      {
+        "name": "WCA_04_WithdrawLeavesTheUsersOwnBookingIntact",
+        "outcome": "Passed"
+      }
+    ],
+    "WCA-05": [
+      {
+        "name": "WCA_05_WithdrawalReplaysBeforeAndAfterClassStart (False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "WCA_05_WithdrawalReplaysBeforeAndAfterClassStart (True)",
+        "outcome": "Passed"
+      }
+    ],
+    "WCA-06": [
+      {
+        "name": "WCA_06_RepeatingWithdrawalDoesNotCancelNewEntry",
+        "outcome": "Passed"
+      }
+    ],
+    "WCA-07": [
+      {
+        "name": "WCA_07_ForeignEntriesAppearMissing (\"queue-cancelled\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "WCA_07_ForeignEntriesAppearMissing (\"queued\")",
+        "outcome": "Passed"
+      }
+    ],
+    "WCA-08": [
+      {
+        "name": "WCA_08_MissingNumericIdPreservesQueue",
+        "outcome": "Passed"
+      }
+    ],
+    "WCA-09": [
+      {
+        "name": "WCA_09_InvalidIdPreservesQueue (\"1.5\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "WCA_09_InvalidIdPreservesQueue (\"9223372036854775808\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "WCA_09_InvalidIdPreservesQueue (\"abc\")",
+        "outcome": "Passed"
+      }
+    ],
+    "WCA-10": [
+      {
+        "name": "WCA_10_ConcurrentWithdrawalsOnlyRemoveOneQueueEntry",
+        "outcome": "Passed"
+      }
+    ],
+    "WCA-11": [
+      {
+        "name": "WCA_11_ConcurrentWithdrawalAndFreedSeatHaveAConsistentOutcome",
+        "outcome": "Passed"
+      }
+    ],
+    "WJO-01": [
+      {
+        "name": "JoinPersistsTheRequestedSeatsWithoutChangingBookingsOrVisits (\"WJO-01\",6,1,False)",
+        "outcome": "Passed"
+      }
+    ],
+    "WJO-02": [
+      {
+        "name": "JoinPersistsTheRequestedSeatsWithoutChangingBookingsOrVisits (\"WJO-02\",5,3,False)",
+        "outcome": "Passed"
+      }
+    ],
+    "WJO-03": [
+      {
+        "name": "WJO_03_ExactAvailableCapacityRejectsWaiting",
+        "outcome": "Passed"
+      }
+    ],
+    "WJO-04": [
+      {
+        "name": "JoinPersistsTheRequestedSeatsWithoutChangingBookingsOrVisits (\"WJO-04\",6,1,True)",
+        "outcome": "Passed"
+      }
+    ],
+    "WJO-05": [
+      {
+        "name": "WJO_05_CancelledEntriesDoNotCountTowardsPosition",
+        "outcome": "Passed"
+      }
+    ],
+    "WJO-06": [
+      {
+        "name": "WJO_06_NewKeyCannotReplaceAnExistingEntry",
+        "outcome": "Passed"
+      }
+    ],
+    "WJO-07": [
+      {
+        "name": "WJO_07_SameUserCanWaitForIndependentClasses",
+        "outcome": "Passed"
+      }
+    ],
+    "WJO-08": [
+      {
+        "name": "WJO_08_JoiningAgainAfterWithdrawalGoesToTheEnd",
+        "outcome": "Passed"
+      }
+    ],
+    "WJO-09": [
+      {
+        "name": "StartedOrCancelledClassRejectsWaiting (\"WJO-09\",-1,False,\"class-started\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "StartedOrCancelledClassRejectsWaiting (\"WJO-09\",0,False,\"class-started\")",
+        "outcome": "Passed"
+      }
+    ],
+    "WJO-10": [
+      {
+        "name": "StartedOrCancelledClassRejectsWaiting (\"WJO-10\",180,True,\"class-cancelled\")",
+        "outcome": "Passed"
+      }
+    ],
+    "WJO-11": [
+      {
+        "name": "WJO_11_MissingClassDoesNotCreateAnEntry",
+        "outcome": "Passed"
+      }
+    ],
+    "WJO-12": [
+      {
+        "name": "InvalidSeatsClassOrBody (\"WJO-12\",\"{\"classId\":CLASS,\"seats\":\"abc\"}\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "InvalidSeatsClassOrBody (\"WJO-12\",\"{\"classId\":CLASS,\"seats\":-1}\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "InvalidSeatsClassOrBody (\"WJO-12\",\"{\"classId\":CLASS,\"seats\":0}\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "InvalidSeatsClassOrBody (\"WJO-12\",\"{\"classId\":CLASS,\"seats\":1.5}\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "InvalidSeatsClassOrBody (\"WJO-12\",\"{\"classId\":CLASS,\"seats\":2147483648}\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "InvalidSeatsClassOrBody (\"WJO-12\",\"{\"classId\":CLASS,\"seats\":null}\")",
+        "outcome": "Passed"
+      }
+    ],
+    "WJO-13": [
+      {
+        "name": "InvalidSeatsClassOrBody (\"WJO-13\",\"{\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "InvalidSeatsClassOrBody (\"WJO-13\",\"{\"classId\":\"abc\",\"seats\":1}\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "InvalidSeatsClassOrBody (\"WJO-13\",\"{\"classId\":1.5,\"seats\":1}\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "InvalidSeatsClassOrBody (\"WJO-13\",\"{\"classId\":CLASS}\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "InvalidSeatsClassOrBody (\"WJO-13\",\"{\"seats\":1}\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "InvalidSeatsClassOrBody (\"WJO-13\",null)",
+        "outcome": "Passed"
+      }
+    ],
+    "WJO-14": [
+      {
+        "name": "WJO_14_KeyIsRequired (\"  \")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "WJO_14_KeyIsRequired (\"\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "WJO_14_KeyIsRequired (null)",
+        "outcome": "Passed"
+      }
+    ],
+    "WJO-15": [
+      {
+        "name": "WJO_15_ExtraFieldsCannotOverrideTokenOwner",
+        "outcome": "Passed"
+      }
+    ],
+    "WJO-16": [
+      {
+        "name": "WJO_16_ConcurrentJoinsWithDifferentKeysLeaveOneEntry",
+        "outcome": "Passed"
+      }
+    ],
+    "WJO-17": [
+      {
+        "name": "WJO_17_FirstCustomerGetsTheFreedSeatBeforeCancellationReturns",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "additional": [
+    {
+      "name": "IdempotencyReplaysTheOriginalReplyAndRejectsChangedRequests (False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IdempotencyReplaysTheOriginalReplyAndRejectsChangedRequests (True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MultipleRejectionReasonsFollowTheSpecifiedPriority (\"create\",\"active\",False,180,\"capacity-exceeded\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MultipleRejectionReasonsFollowTheSpecifiedPriority (\"create\",\"active\",False,180,\"pass-expired\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MultipleRejectionReasonsFollowTheSpecifiedPriority (\"join\",\"active\",False,180,\"already-waiting\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MultipleRejectionReasonsFollowTheSpecifiedPriority (\"resize\",\"active\",False,180,\"capacity-exceeded\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MultipleRejectionReasonsFollowTheSpecifiedPriority (\"resize\",\"active\",True,0,\"class-cancelled\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MultipleRejectionReasonsFollowTheSpecifiedPriority (\"resize\",\"cancelled\",True,0,\"enrollment-cancelled\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ReducingSeatsSkipsIneligibleEntriesAndKeepsTheFirstEligibleGroupsPriority",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RefundBoundaryReplaysAfterStart (7199,1,0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RefundBoundaryReplaysAfterStart (7199,3,0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RefundBoundaryReplaysAfterStart (7200,1,1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RefundBoundaryReplaysAfterStart (7200,3,3)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RefundBoundaryReplaysAfterStart (7201,1,1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RefundBoundaryReplaysAfterStart (7201,3,3)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RejectedIdempotencyKeyCanBeUsedForTheNextRequest (False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RejectedIdempotencyKeyCanBeUsedForTheNextRequest (True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TiedQueueTimestampsUseTheEarlierIdAndDoNotLetAnEligibleFollowerSkipTheHead",
+      "outcome": "Passed"
+    },
+    {
+      "name": "WithdrawalRedistributesExistingFreeSeatsOnlyForUpcomingNonCancelledClasses (0,False,False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "WithdrawalRedistributesExistingFreeSeatsOnlyForUpcomingNonCancelledClasses (180,False,True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "WithdrawalRedistributesExistingFreeSeatsOnlyForUpcomingNonCancelledClasses (180,True,False)",
+      "outcome": "Passed"
+    }
+  ]
+}
