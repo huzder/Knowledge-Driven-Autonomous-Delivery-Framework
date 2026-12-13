@@ -20,6 +20,12 @@ try
 {
     switch (args)
     {
+        case ["bootstrap"]:
+            return Experiment.Run("kdaf.experiment.json", ".kdaf/run", "--bootstrap");
+        case ["implement", var requestedStep]:
+            return Experiment.Run("kdaf.experiment.json", ".kdaf/run", "--step", requestedStep);
+        case ["experiment", "run", var experimentManifest]:
+            return Experiment.Run(experimentManifest, ".kdaf/run");
         case ["experiment", "run", var manifest, var output]:
             return Experiment.Run(manifest, output);
         case ["bootstrap", var manifest, var output]:

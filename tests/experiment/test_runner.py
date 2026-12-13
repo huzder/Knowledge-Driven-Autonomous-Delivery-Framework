@@ -95,6 +95,18 @@ class ExperimentTests(unittest.TestCase):
         self.assertEqual(1, calls.call_count)
         self.assertEqual([], runner.read(self.output / 'state.json')['completed'])
 
+    def test_request_file_is_pinned_and_resolves_by_filename(self):
+        step = self.config['steps'][0]
+        del step['prompt']
+        step['promptFile'] = 'request.md'
+        request = self.root / 'request.md'
+        request.write_text('Implement the requested behavior')
+        runner.write(self.manifest, self.config)
+        runner.run(self.manifest, self.output, bootstrap=True)
+        request.write_text('Changed request')
+        with self.assertRaisesRegex(ValueError, 'Manifest changed'):
+            runner.run(self.manifest, self.output, only='request.md')
+
     def test_manifest_drift_and_context_overflow_prevent_generation(self):
         runner.run(self.manifest, self.output, bootstrap=True)
         self.config['maxContextCharacters'] = 1

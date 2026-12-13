@@ -215,6 +215,15 @@ def generate(config, step, folder, state):
 
 def run(manifest, output, only=None, bootstrap=False):
     config = read(manifest)
+    pinned_inputs = [Path(manifest).read_bytes()]
+    for step in config['steps']:
+        if 'promptFile' in step:
+            if 'prompt' in step:
+                raise ValueError('Use exactly one of prompt or promptFile')
+            source = safe(Path(manifest).resolve().parent, step['promptFile'])
+            data = source.read_bytes()
+            pinned_inputs.append(data)
+            step['prompt'] = data.decode()
     if not config['steps'] or len({s['id'] for s in config['steps']}) != len(config['steps']):
         raise ValueError('Unique nonempty steps required')
     if any(not step['checks'] for step in config['steps']):
@@ -223,7 +232,7 @@ def run(manifest, output, only=None, bootstrap=False):
     folder.mkdir(parents=True, exist_ok=True)
     with (folder / 'lock').open('w') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        pin = digest(Path(manifest).read_bytes())
+        pin = digest(pinned_inputs[0]) if len(pinned_inputs) == 1 else digest(json.dumps([digest(data) for data in pinned_inputs]).encode())
         config_path = folder / 'manifest-sha256'
         if config_path.exists():
             if config_path.read_text() != pin:
@@ -238,7 +247,7 @@ def run(manifest, output, only=None, bootstrap=False):
         for step in config['steps']:
             if step['id'] in state['completed']:
                 continue
-            if only and only not in (step['id'], step['title']):
+            if only and only not in (step['id'], step['title'], step.get('promptFile')):
                 raise ValueError('Only the next pending step can be implemented')
             previous = [r for r in state['attempts'] if r['step'] == step['id']]
             if any(r['status'] == 'running' for r in previous):
